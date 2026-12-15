@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ray &amp; Stella 婚禮邀請函 | Wedding Invitation</title>
+  
+  <!-- Tailwind CSS 樣式庫 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- 典雅襯線字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Noto Serif TC', serif; }
+    .font-serif-title { font-family: 'Cinzel', serif; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-[#faf8f5] text-stone-800 antialiased selection:bg-rose-100 selection:text-stone-900 pb-16">
+
+  <!-- 1. 首頁主視覺橫幅 (Hero Section) -->
+  <header class="relative min-h-screen flex flex-col justify-center items-center text-center text-white px-4 py-20">
+    <!-- 首頁主視覺僅使用 GAS 從指定首頁照片資料夾回傳的照片；尚未載入時顯示深色底 -->
+    <div id="heroBg" class="absolute inset-0 bg-cover bg-center -z-10 bg-stone-900 transition-all duration-1000 ease-out">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60 backdrop-blur-[0.5px]"></div>
+    </div>
+
+    <p class="font-serif-title tracking-[0.3em] text-xs sm:text-sm uppercase text-stone-200 mb-3">
+      Together with their families
+    </p>
+    
+    <!-- 新人姓名 -->
+    <h1 class="text-4xl sm:text-6xl md:text-7xl tracking-wider mb-2 font-semibold">
+      榮欽 <span class="font-serif-title text-3xl sm:text-5xl font-light text-rose-200/90 mx-1">&amp;</span> 雅琦
+    </h1>
+    <p class="font-serif-title tracking-[0.25em] text-xs sm:text-sm text-stone-300 uppercase mb-6">
+      Ray &amp; Stella
+    </p>
+    
+    <!-- 日期與星期六 -->
+    <div class="text-base sm:text-xl font-light tracking-[0.2em] border-t border-b border-white/60 py-2.5 px-8 mb-6">
+      2027 . 03 . 06 星期六
+    </div>
+    
+    <p class="text-sm sm:text-base tracking-widest text-stone-200 font-light">
+      台中福華大飯店 17F
+    </p>
+
+    <!-- 即時倒數計時器 -->
+    <div id="countdown" class="mt-10 flex gap-4 sm:gap-6 text-[10px] sm:text-xs tracking-widest uppercase bg-black/25 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/10 shadow-lg">
+      <div class="text-center"><span id="days" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Days</div>
+      <span class="text-2xl font-light opacity-60 self-center">:</span>
+      <div class="text-center"><span id="hours" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Hours</div>
+      <span class="text-2xl font-light opacity-60 self-center">:</span>
+      <div class="text-center"><span id="minutes" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Mins</div>
+      <span class="text-2xl font-light opacity-60 self-center">:</span>
+      <div class="text-center"><span id="seconds" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Secs</div>
+    </div>
+
+    <a href="#rsvp" class="mt-12 px-9 py-3.5 bg-white/95 text-stone-900 rounded-full text-xs sm:text-sm font-medium tracking-[0.2em] uppercase hover:bg-white transition-all shadow-xl hover:scale-105 active:scale-95">
+      出席回函 RSVP
+    </a>
+  </header>
+
+  <!-- 2. 活動時間與地點資訊 -->
+  <section class="max-w-4xl mx-auto py-24 px-6 text-center">
+    <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">The Celebration</span>
+    <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 mb-12 text-stone-800">Wedding Details</h2>
+
+    <div class="grid md:grid-cols-2 gap-8 text-stone-600">
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200/60 flex flex-col justify-center">
+        <div class="w-10 h-10 mx-auto mb-4 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">📅</div>
+        <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">Date &amp; Time</h3>
+        <p class="text-stone-700 font-medium text-base">2027 年 03 月 06 日 (星期六)</p>
+        <p class="text-sm mt-2 text-stone-500">11:30 賓客入席 ｜ 12:00 準時開席</p>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200/60 flex flex-col justify-center">
+        <div class="w-10 h-10 mx-auto mb-4 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">📍</div>
+        <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">Location</h3>
+        <p class="text-stone-700 font-medium text-base">台中福華大飯店 17F</p>
+        <p class="text-sm mt-1 text-stone-500">407 臺中市西屯區福安里安和路 129 號</p>
+        <div class="mt-4">
+          <a href="https://www.google.com/maps/search/?api=1&query=台中市西屯區安和路129號台中福華大飯店" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 border border-stone-300 rounded-full px-4 py-1.5 hover:border-stone-500 transition">
+            開啟 Google 地圖導航 ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 動態照片牆 (讀取自照片牆資料夾) -->
+  <section id="gallerySection" class="hidden bg-stone-100/70 py-24 px-6 border-y border-stone-200/50">
+    <div class="max-w-4xl mx-auto text-center mb-10">
+      <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Our Story</span>
+      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">Moments &amp; Memories</h2>
+      <p class="text-xs text-stone-400 mt-2 font-light">Ray 與 Stella 的幸福日常</p>
+    </div>
+
+    <!-- 主展示輪播播放器 -->
+    <div class="max-w-2xl mx-auto relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 aspect-[4/5] sm:aspect-[16/10] mb-8">
+      <img id="mainCarouselImg" referrerpolicy="no-referrer" src="" alt="婚紗相片" class="w-full h-full object-cover transition-opacity duration-700 opacity-0">
+      
+      <button onclick="prevPhoto()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow">
+        ‹
+      </button>
+      <button onclick="nextPhoto()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow">
+        ›
+      </button>
+      
+      <div id="photoCounter" class="absolute bottom-4 right-4 bg-black/50 text-white text-[11px] px-3 py-1 rounded-full backdrop-blur-sm">
+        1 / 1
+      </div>
+    </div>
+
+    <!-- 照片縮圖網格 -->
+    <div id="photoGrid" class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+  </section>
+
+  <!-- 4. RSVP 出席回函表單區塊 -->
+  <section id="rsvp" class="max-w-xl mx-auto py-24 px-6">
+    <div class="text-center mb-10">
+      <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Kindly Respond</span>
+      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">出席回函</h2>
+      <p id="deadlineNote" class="text-xs text-stone-400 mt-2">請於 2027 年 02 月 10 日前填寫，誠摯邀請您見證 Ray 與 Stella 的幸福時刻</p>
+    </div>
+
+    <!-- A. 表單正常填寫狀態 -->
+    <form id="rsvpForm" novalidate class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-stone-200/60 space-y-6">
+      
+      <!-- 🌟 第 1 題：男方親友 or 女方親友 (單選必填) -->
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2.5 font-medium">您是哪一方的親友？ *</label>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex items-center justify-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+            <input type="radio" name="side" value="男方親友" checked class="mr-2 accent-stone-800">
+            男方親友 (Ray)
+          </label>
+          <label class="flex items-center justify-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+            <input type="radio" name="side" value="女方親友" class="mr-2 accent-stone-800">
+            女方親友 (Stella)
+          </label>
+        </div>
+      </div>
+
+      <!-- 姓名 (必填) -->
+      <div>
+        <label for="name" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">您的姓名 *</label>
+        <input type="text" id="name" placeholder="請填寫本名" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+      </div>
+
+      <!-- 手機 (選填) -->
+      <div>
+        <label for="phone" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">
+          聯絡手機 <span class="text-stone-400 font-normal lowercase">(選填)</span>
+        </label>
+        <input type="tel" id="phone" placeholder="0912-345-678" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+      </div>
+
+      <!-- 出席調查 -->
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">出席調查 *</label>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex items-center justify-center p-3 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+            <input type="radio" name="attend" value="確定出席" checked class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(true)">
+            確定出席
+          </label>
+          <label class="flex items-center justify-center p-3 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+            <input type="radio" name="attend" value="禮到心意到" class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(false)">
+            不克出席，心意祝福
+          </label>
+        </div>
+      </div>
+
+      <!-- 確定出席時才顯示的計數器區塊 -->
+      <div id="attendDetails" class="space-y-5 border-t border-stone-100 pt-6">
+        <div class="flex items-center justify-between p-3.5 bg-stone-50/80 rounded-xl border border-stone-200/70">
+          <div>
+            <div class="text-sm font-medium text-stone-700">出席總人數</div>
+            <div class="text-xs text-stone-400">包含大人與需佔位之孩童</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-dec-headcount" onclick="window.adjustHeadcount(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">－</button>
+            <input type="text" id="headcount" value="1" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none">
+            <button type="button" onclick="window.adjustHeadcount(1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">＋</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 bg-stone-50/80 rounded-xl border border-stone-200/70">
+          <div>
+            <div class="text-sm font-medium text-stone-700">素食餐點需求</div>
+            <div class="text-xs text-stone-400">需要安排全素/蛋奶素的人數</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-dec-vegetarian" onclick="window.adjustRequirement('vegetarian', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">－</button>
+            <input type="text" id="vegetarian" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none">
+            <button type="button" onclick="window.adjustRequirement('vegetarian', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">＋</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 bg-stone-50/80 rounded-xl border border-stone-200/70">
+          <div>
+            <div class="text-sm font-medium text-stone-700">兒童座椅需求</div>
+            <div class="text-xs text-stone-400">飯店現場安排之嬰幼兒專用椅</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-dec-babyChairs" onclick="window.adjustRequirement('babyChairs', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">－</button>
+            <input type="text" id="babyChairs" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none">
+            <button type="button" onclick="window.adjustRequirement('babyChairs', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">＋</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="message" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">想對榮欽與雅琦說的話 / 其他備註</label>
+        <textarea id="message" rows="3" placeholder="留下您的暖心祝福，若有其他過敏原或特殊需求也可在此註記..." class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm"></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn" class="w-full py-3.5 bg-stone-800 text-white rounded-xl text-xs sm:text-sm font-medium tracking-[0.2em] uppercase hover:bg-stone-900 transition-all shadow-md active:scale-[0.99] cursor-pointer">
+        確認送出回函
+      </button>
+
+      <!-- 提交成功後的提示與 LINE 邀請卡片 -->
+      <div id="statusContainer" class="hidden space-y-4 pt-2">
+        <div id="statusMsg" class="text-center text-sm font-medium"></div>
+        <div class="bg-[#06C755]/10 border border-[#06C755]/30 p-5 rounded-2xl text-center space-y-2.5">
+          <p class="text-xs text-stone-600">加入婚禮官方 LINE，獲取第一手交通指引與當日照片推播：</p>
+          <a href="https://lin.ee/R0pgrO0" target="_blank" rel="noopener noreferrer" class="line-link-btn inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#06C755] text-white rounded-xl text-xs font-medium tracking-wider hover:bg-[#05b34c] transition shadow-sm">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.572.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.589-3.84 2.589-5.956z"/></svg>
+            加入婚禮官方 LINE 好友
+          </a>
+        </div>
+      </div>
+    </form>
+
+    <!-- B. 截止後提示卡片 -->
+    <div id="expiredCard" class="hidden bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-stone-200/60 text-center space-y-5">
+      <div class="w-12 h-12 mx-auto rounded-full bg-rose-50 flex items-center justify-center text-rose-300 text-xl">💌</div>
+      <h3 class="text-lg font-semibold text-stone-800 font-serif-title">線上回函已截止</h3>
+      <div class="text-stone-600 text-sm leading-relaxed max-w-md mx-auto space-y-2 text-justify sm:text-center">
+        <p>親愛的朋友，謝謝您對我們的關心與祝福。</p>
+        <p>為確保能為每位貴賓預留最舒適的座席與餐點，線上回函系統已截止並進入最後名單統整階段。</p>
+        <p class="pt-2 text-stone-700 font-medium">若您仍希望出席見證，或有任何行程上的變更，誠摯歡迎您直接透過 LINE 官方帳號與我們聯繫，我們將竭誠為您確認與安排。</p>
+      </div>
+
+      <div class="pt-3">
+        <a href="https://lin.ee/R0pgrO0" target="_blank" rel="noopener noreferrer" class="line-link-btn inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#06C755] text-white rounded-xl text-xs sm:text-sm font-medium tracking-wider hover:bg-[#05b34c] transition shadow-md">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.572.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.589-3.84 2.589-5.956z"/></svg>
+          透過官方 LINE 聯繫新人
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-stone-100 text-xs text-stone-400 font-serif-title tracking-wider">
+        With Love, Ray &amp; Stella
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 頁尾 -->
+  <footer class="text-center py-10 text-xs text-stone-400 border-t border-stone-200/40">
+    <p class="font-serif-title tracking-widest uppercase mb-1">With Love &amp; Gratitude</p>
+    <p class="text-stone-600 font-medium">Ray &amp; Stella (榮欽 &amp; 雅琦)</p>
+    <p class="mt-1">2027.03.06 星期六 ｜ 台中福華大飯店 17F</p>
+  </footer>
+
+  <!-- 6. 懸浮 LINE 按鈕 -->
+  <aside aria-label="聯絡新人" class="fixed bottom-6 right-6 z-50 flex items-center group">
+    <span class="mr-2 hidden sm:block bg-stone-900/80 text-white text-[11px] px-3 py-1.5 rounded-full shadow backdrop-blur-sm opacity-90 transition">
+      婚禮官方 LINE
+    </span>
+    <a href="https://lin.ee/R0pgrO0" target="_blank" rel="noopener noreferrer" class="line-link-btn w-12 h-12 bg-[#06C755] hover:bg-[#05b34c] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.572.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.589-3.84 2.589-5.956z"/>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- 邏輯腳本 -->
+  <script>
+    const LINE_OFFICIAL_URL = "https://lin.ee/R0pgrO0";
+    document.querySelectorAll(".line-link-btn").forEach(el => el.href = LINE_OFFICIAL_URL);
+
+    const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwRoD0jXJfYl-FL8ze3rk-oFFuJuNesEAyeKihV1-ETxqFrW8hdRa3m4OhXsY0Aoup0/exec";
+    const weddingDate = new Date("2027-03-06T12:00:00").getTime();
+    const rsvpDeadline = new Date("2027-02-10T23:59:59").getTime();
+
+    // ----------------------------------------------------
+    // 分流讀取：首頁大圖 vs 照片牆
+    // ----------------------------------------------------
+    let albumImages = [];
+    let currentPhotoIdx = 0;
+    let autoPlayTimer = null;
+
+    fetch(GAS_ENDPOINT)
+      .then(res => res.json())
+      .then(res => {
+        if (res.status === "success") {
+          // 1. 設定首頁專屬照片 (首頁資料夾唯一照片)
+          if (res.heroImage) {
+            const heroUrl = `https://drive.google.com/thumbnail?id=${res.heroImage}&sz=w1920`;
+            const heroEl = document.getElementById('heroBg');
+            heroEl.style.backgroundImage = `url('${heroUrl}')`;
+          }
+
+          // 2. 設定照片牆相簿 (照片牆資料夾的所有照片)
+          if (res.galleryImages && res.galleryImages.length > 0) {
+            albumImages = res.galleryImages;
+            document.getElementById("gallerySection").classList.remove("hidden");
+            renderPhotoWall(albumImages);
+            showPhoto(0);
+            if (albumImages.length > 1) {
+              startAutoPlay();
+            }
+          }
+        }
+      })
+      .catch(err => {
+        console.warn("相片載入提示：尚未讀取到雲端相片，請確認 GAS 授權與部署。");
+      });
+
+    function renderPhotoWall(images) {
+      const grid = document.getElementById("photoGrid");
+      grid.innerHTML = "";
+      images.forEach((img, idx) => {
+        const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w600`;
+        const div = document.createElement("div");
+        div.className = "aspect-square rounded-2xl overflow-hidden shadow-sm bg-stone-200 cursor-pointer group relative border border-stone-200/60";
+        div.onclick = () => {
+          showPhoto(idx);
+          resetAutoPlay();
+        };
+        div.innerHTML = `
+          <img referrerpolicy="no-referrer" src="${thumbUrl}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="相片 ${idx+1}">
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition"></div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function showPhoto(idx) {
+      if (albumImages.length === 0) return;
+      currentPhotoIdx = (idx + albumImages.length) % albumImages.length;
+      
+      const mainImg = document.getElementById("mainCarouselImg");
+      const counter = document.getElementById("photoCounter");
+      
+      mainImg.style.opacity = "0";
+      setTimeout(() => {
+        mainImg.src = `https://drive.google.com/thumbnail?id=${albumImages[currentPhotoIdx].id}&sz=w1200`;
+        mainImg.onload = () => {
+          mainImg.style.opacity = "1";
+        };
+      }, 250);
+
+      counter.innerText = `${currentPhotoIdx + 1} / ${albumImages.length}`;
+    }
+
+    function nextPhoto() {
+      showPhoto(currentPhotoIdx + 1);
+      resetAutoPlay();
+    }
+
+    function prevPhoto() {
+      showPhoto(currentPhotoIdx - 1);
+      resetAutoPlay();
+    }
+
+    function startAutoPlay() {
+      autoPlayTimer = setInterval(() => {
+        showPhoto(currentPhotoIdx + 1);
+      }, 4000);
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayTimer);
+      startAutoPlay();
+    }
+
+    // ----------------------------------------------------
+    // 其他既有邏輯（倒數計時、表單連動、送出等）
+    // ----------------------------------------------------
+    function checkDeadline() {
+      const now = new Date().getTime();
+      const formEl = document.getElementById("rsvpForm");
+      const expiredEl = document.getElementById("expiredCard");
+      const noteEl = document.getElementById("deadlineNote");
+
+      if (now > rsvpDeadline) {
+        if (formEl) formEl.classList.add("hidden");
+        if (expiredEl) expiredEl.classList.remove("hidden");
+        if (noteEl) noteEl.innerText = "線上回函已截止，感謝您的關注與祝福";
+        return true;
+      }
+      return false;
+    }
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+
+      if (diff > 0) {
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = String(d).padStart(2, '0');
+        document.getElementById("hours").innerText = String(h).padStart(2, '0');
+        document.getElementById("minutes").innerText = String(m).padStart(2, '0');
+        document.getElementById("seconds").innerText = String(s).padStart(2, '0');
+      } else {
+        document.getElementById("countdown").innerHTML = "<div class='text-sm tracking-widest text-white'>Today is our Wedding Day!</div>";
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    checkDeadline();
+
+    window.toggleAttendDetails = function(show) {
+      const details = document.getElementById("attendDetails");
+      if (details) details.style.display = show ? "block" : "none";
+    };
+
+    function updateBtnStates() {
+      const hc = parseInt(document.getElementById('headcount').value, 10) || 1;
+      const veg = parseInt(document.getElementById('vegetarian').value, 10) || 0;
+      const baby = parseInt(document.getElementById('babyChairs').value, 10) || 0;
+
+      const minHc = Math.max(1, veg + baby);
+      const decHcBtn = document.getElementById('btn-dec-headcount');
+      const decVegBtn = document.getElementById('btn-dec-vegetarian');
+      const decBabyBtn = document.getElementById('btn-dec-babyChairs');
+
+      if (decHcBtn) decHcBtn.style.opacity = (hc <= minHc) ? "0.4" : "1";
+      if (decVegBtn) decVegBtn.style.opacity = (veg <= 0) ? "0.4" : "1";
+      if (decBabyBtn) decBabyBtn.style.opacity = (baby <= 0) ? "0.4" : "1";
+    }
+
+    window.adjustHeadcount = function(delta) {
+      const hcInput = document.getElementById('headcount');
+      const vegVal = parseInt(document.getElementById('vegetarian').value, 10) || 0;
+      const babyVal = parseInt(document.getElementById('babyChairs').value, 10) || 0;
+      
+      let currentVal = parseInt(hcInput.value, 10) || 1;
+      let newVal = currentVal + delta;
+
+      const minRequired = Math.max(1, vegVal + babyVal);
+      if (newVal < minRequired) newVal = minRequired;
+
+      hcInput.value = newVal;
+      updateBtnStates();
+    };
+
+    window.adjustRequirement = function(elementId, delta) {
+      const input = document.getElementById(elementId);
+      let currentVal = parseInt(input.value, 10) || 0;
+      let newVal = currentVal + delta;
+      if (newVal < 0) newVal = 0;
+      input.value = newVal;
+
+      const vegVal = parseInt(document.getElementById('vegetarian').value, 10) || 0;
+      const babyVal = parseInt(document.getElementById('babyChairs').value, 10) || 0;
+      const totalSpecialRequired = vegVal + babyVal;
+
+      const hcInput = document.getElementById('headcount');
+      let currentHeadcount = parseInt(hcInput.value, 10) || 1;
+
+      if (totalSpecialRequired > currentHeadcount) {
+        hcInput.value = totalSpecialRequired;
+      }
+      updateBtnStates();
+    };
+
+    updateBtnStates();
+
+    // 提交表單至 Google Apps Script
+    document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      if (checkDeadline()) {
+        alert("線上回函已截止，若需安排出席請直接與 Ray 或 Stella 聯繫，謝謝您！");
+        return;
+      }
+
+      const sideVal = document.querySelector('input[name="side"]:checked')?.value;
+      const nameVal = document.getElementById("name").value.trim();
+      const phoneVal = document.getElementById("phone").value.trim();
+      const submitBtn = document.getElementById("submitBtn");
+      const statusContainer = document.getElementById("statusContainer");
+      const statusMsg = document.getElementById("statusMsg");
+
+      // 必填驗證：親友類別與姓名
+      if (!sideVal) {
+        statusContainer.classList.remove("hidden");
+        statusMsg.innerText = "⚠️ 請選擇您是男方或女方親友";
+        statusMsg.className = "text-center text-sm text-rose-500 block bg-rose-50 py-2.5 rounded-xl";
+        return;
+      }
+      if (!nameVal) {
+        statusContainer.classList.remove("hidden");
+        statusMsg.innerText = "⚠️ 請填寫您的姓名";
+        statusMsg.className = "text-center text-sm text-rose-500 block bg-rose-50 py-2.5 rounded-xl";
+        document.getElementById("name").focus();
+        return;
+      }
+
+      const isAttending = document.querySelector('input[name="attend"]:checked').value === "確定出席";
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "資料傳送中...";
+      statusContainer.classList.add("hidden");
+
+      const payload = {
+        side: sideVal,
+        name: nameVal,
+        phone: phoneVal || "未填寫",
+        attend: isAttending ? "確定出席" : "禮到心意到",
+        headcount: isAttending ? parseInt(document.getElementById("headcount").value, 10) : 0,
+        vegetarian: isAttending ? parseInt(document.getElementById("vegetarian").value, 10) : 0,
+        babyChairs: isAttending ? parseInt(document.getElementById("babyChairs").value, 10) : 0,
+        message: document.getElementById("message").value.trim()
+      };
+
+      fetch(GAS_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusContainer.classList.remove("hidden");
+        statusMsg.innerText = "❤️ 感謝您的回覆！榮欽與雅琦期待與您相聚。";
+        statusMsg.className = "text-center text-sm text-emerald-600 block bg-emerald-50 py-3 rounded-xl";
+        document.getElementById("rsvpForm").reset();
+        document.getElementById("headcount").value = "1";
+        document.getElementById("vegetarian").value = "0";
+        document.getElementById("babyChairs").value = "0";
+        updateBtnStates();
+      })
+      .catch((err) => {
+        console.error("傳送出錯：", err);
+        statusContainer.classList.remove("hidden");
+        statusMsg.innerText = "送出失敗，請確認網路連線或直接與新人聯繫。";
+        statusMsg.className = "text-center text-sm text-rose-500 block bg-rose-50 py-3 rounded-xl";
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "確認送出回函";
+      });
+    });
+  </script>
+</body>
+</html>
