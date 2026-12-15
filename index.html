@@ -358,14 +358,19 @@
       });
     }
 
-    // 更新目前高亮的迷你縮圖，並自動水平捲動至可視範圍中央
+    // 更新目前高亮的迷你縮圖，僅在縮圖列容器內水平捲動（避免 scrollIntoView 強制拉動整個頁面）
     function updateActiveThumb(idx) {
+      const grid = document.getElementById("photoGrid");
       const thumbs = document.querySelectorAll(".thumb-item");
       thumbs.forEach((el, i) => {
         if (i === idx) {
           el.classList.remove("border-transparent", "opacity-45");
           el.classList.add("border-stone-800", "opacity-100", "scale-105", "shadow-sm");
-          el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+
+          if (grid) {
+            const targetScrollLeft = el.offsetLeft - grid.offsetLeft - (grid.clientWidth / 2) + (el.clientWidth / 2);
+            grid.scrollTo({ left: targetScrollLeft, behavior: "smooth" });
+          }
         } else {
           el.classList.add("border-transparent", "opacity-45");
           el.classList.remove("border-stone-800", "opacity-100", "scale-105", "shadow-sm");
