@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ray &amp; Stella 婚禮邀請函 | Wedding Invitation</title>
+  <title>Ray & Stella 婚禮邀請函 | Wedding Invitation</title>
   
   <!-- Tailwind CSS 樣式庫 -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -17,6 +17,9 @@
     body { font-family: 'Noto Serif TC', serif; }
     .font-serif-title { font-family: 'Cinzel', serif; }
     html { scroll-behavior: smooth; }
+    /* 隱藏縮圖橫向捲軸，讓外觀更乾淨 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-[#faf8f5] text-stone-800 antialiased selection:bg-rose-100 selection:text-stone-900 pb-16">
@@ -34,10 +37,10 @@
     
     <!-- 新人姓名 -->
     <h1 class="text-4xl sm:text-6xl md:text-7xl tracking-wider mb-2 font-semibold">
-      榮欽 <span class="font-serif-title text-3xl sm:text-5xl font-light text-rose-200/90 mx-1">&amp;</span> 雅琦
+      榮欽 <span class="font-serif-title text-3xl sm:text-5xl font-light text-rose-200/90 mx-1">&</span> 雅琦
     </h1>
     <p class="font-serif-title tracking-[0.25em] text-xs sm:text-sm text-stone-300 uppercase mb-6">
-      Ray &amp; Stella
+      Ray & Stella
     </p>
     
     <!-- 日期與星期六 -->
@@ -73,7 +76,7 @@
     <div class="grid md:grid-cols-2 gap-8 text-stone-600">
       <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200/60 flex flex-col justify-center">
         <div class="w-10 h-10 mx-auto mb-4 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">📅</div>
-        <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">Date &amp; Time</h3>
+        <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">Date & Time</h3>
         <p class="text-stone-700 font-medium text-base">2027 年 03 月 06 日 (星期六)</p>
         <p class="text-sm mt-2 text-stone-500">11:30 賓客入席 ｜ 12:00 準時開席</p>
       </div>
@@ -96,31 +99,41 @@
   </section>
 
   <!-- 3. 動態照片牆 (讀取自照片牆資料夾) -->
-  <section id="gallerySection" class="hidden bg-stone-100/70 py-24 px-6 border-y border-stone-200/50">
-    <div class="max-w-4xl mx-auto text-center mb-10">
+  <section id="gallerySection" class="hidden bg-stone-100/70 py-20 px-4 sm:px-6 border-y border-stone-200/50">
+    <div class="max-w-4xl mx-auto text-center mb-8">
       <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Our Story</span>
-      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">Moments &amp; Memories</h2>
-      <p class="text-xs text-stone-400 mt-2 font-light">Ray 與 Stella 的幸福日常</p>
+      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">Moments & Memories</h2>
+      <p class="text-xs text-stone-400 mt-2 font-light">Ray 與 Stella 的幸福日常（可左右滑動或點擊切換）</p>
     </div>
 
-    <!-- 主展示輪播播放器 -->
-    <div class="max-w-2xl mx-auto relative rounded-3xl overflow-hidden shadow-lg bg-stone-200 aspect-[4/5] sm:aspect-[16/10] mb-8">
-      <img id="mainCarouselImg" referrerpolicy="no-referrer" src="" alt="婚紗相片" class="w-full h-full object-cover transition-opacity duration-700 opacity-0">
+    <!-- 主展示輪播播放器：底層為同張照片放大模糊融合背景，上層為完整不裁切原圖 -->
+    <div id="carouselContainer" class="max-w-2xl mx-auto relative rounded-3xl overflow-hidden shadow-lg bg-stone-800 flex items-center justify-center aspect-[4/5] sm:aspect-[16/10] mb-4 touch-pan-y select-none">
       
-      <button onclick="prevPhoto()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow">
+      <!-- 底層：同張照片的模糊延伸背景，消除留白邊緣的突兀感 -->
+      <img id="mainCarouselBg" referrerpolicy="no-referrer" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 brightness-90 saturate-125 transition-opacity duration-500 opacity-0 pointer-events-none">
+      
+      <!-- 柔光遮罩微調，讓前景照片更立體突出 -->
+      <div class="absolute inset-0 bg-black/15 pointer-events-none"></div>
+
+      <!-- 上層：完整等比例顯示的清晰主照片 -->
+      <img id="mainCarouselImg" referrerpolicy="no-referrer" src="" alt="婚紗相片" class="relative z-10 w-full h-full object-contain drop-shadow-md transition-opacity duration-500 opacity-0 pointer-events-none">
+      
+      <button type="button" aria-label="上一張" onclick="prevPhoto()" class="z-20 absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/75 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow active:scale-95">
         ‹
       </button>
-      <button onclick="nextPhoto()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/70 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow">
+      <button type="button" aria-label="下一張" onclick="nextPhoto()" class="z-20 absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/75 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow active:scale-95">
         ›
       </button>
       
-      <div id="photoCounter" class="absolute bottom-4 right-4 bg-black/50 text-white text-[11px] px-3 py-1 rounded-full backdrop-blur-sm">
+      <div id="photoCounter" class="z-20 absolute bottom-3 right-3 bg-black/50 text-white text-[11px] px-3 py-1 rounded-full backdrop-blur-sm">
         1 / 1
       </div>
     </div>
 
-    <!-- 照片縮圖網格 -->
-    <div id="photoGrid" class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+    <!-- 迷你單排膠捲縮圖列 (極小尺寸橫向排列，不佔手機垂直版面) -->
+    <div class="max-w-2xl mx-auto">
+      <div id="photoGrid" class="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1.5 px-1"></div>
+    </div>
   </section>
 
   <!-- 4. RSVP 出席回函表單區塊 -->
@@ -134,7 +147,7 @@
     <!-- A. 表單正常填寫狀態 -->
     <form id="rsvpForm" novalidate class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-stone-200/60 space-y-6">
       
-      <!-- 🌟 第 1 題：男方親友 or 女方親友 (單選必填) -->
+      <!-- 第 1 題：男方親友 or 女方親友 (單選必填) -->
       <div>
         <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2.5 font-medium">您是哪一方的親友？ *</label>
         <div class="grid grid-cols-2 gap-4">
@@ -257,15 +270,15 @@
       </div>
 
       <div class="pt-4 border-t border-stone-100 text-xs text-stone-400 font-serif-title tracking-wider">
-        With Love, Ray &amp; Stella
+        With Love, Ray & Stella
       </div>
     </div>
   </section>
 
   <!-- 5. 頁尾 -->
   <footer class="text-center py-10 text-xs text-stone-400 border-t border-stone-200/40">
-    <p class="font-serif-title tracking-widest uppercase mb-1">With Love &amp; Gratitude</p>
-    <p class="text-stone-600 font-medium">Ray &amp; Stella (榮欽 &amp; 雅琦)</p>
+    <p class="font-serif-title tracking-widest uppercase mb-1">With Love & Gratitude</p>
+    <p class="text-stone-600 font-medium">Ray & Stella (榮欽 & 雅琦)</p>
     <p class="mt-1">2027.03.06 星期六 ｜ 台中福華大飯店 17F</p>
   </footer>
 
@@ -324,22 +337,39 @@
         console.warn("相片載入提示：尚未讀取到雲端相片，請確認 GAS 授權與部署。");
       });
 
+    // 渲染底部迷你膠捲縮圖 (極小尺寸單排排列，節省手機垂直空間)
     function renderPhotoWall(images) {
       const grid = document.getElementById("photoGrid");
       grid.innerHTML = "";
       images.forEach((img, idx) => {
-        const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w600`;
-        const div = document.createElement("div");
-        div.className = "aspect-square rounded-2xl overflow-hidden shadow-sm bg-stone-200 cursor-pointer group relative border border-stone-200/60";
-        div.onclick = () => {
+        const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w200`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-label", `查看第 ${idx + 1} 張相片`);
+        btn.className = "thumb-item shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-stone-200 cursor-pointer transition-all duration-300 border-2 border-transparent opacity-45 hover:opacity-85";
+        btn.onclick = () => {
           showPhoto(idx);
           resetAutoPlay();
         };
-        div.innerHTML = `
-          <img referrerpolicy="no-referrer" src="${thumbUrl}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="相片 ${idx+1}">
-          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition"></div>
+        btn.innerHTML = `
+          <img referrerpolicy="no-referrer" src="${thumbUrl}" loading="lazy" class="w-full h-full object-cover pointer-events-none" alt="縮圖 ${idx + 1}">
         `;
-        grid.appendChild(div);
+        grid.appendChild(btn);
+      });
+    }
+
+    // 更新目前高亮的迷你縮圖，並自動水平捲動至可視範圍中央
+    function updateActiveThumb(idx) {
+      const thumbs = document.querySelectorAll(".thumb-item");
+      thumbs.forEach((el, i) => {
+        if (i === idx) {
+          el.classList.remove("border-transparent", "opacity-45");
+          el.classList.add("border-stone-800", "opacity-100", "scale-105", "shadow-sm");
+          el.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        } else {
+          el.classList.add("border-transparent", "opacity-45");
+          el.classList.remove("border-stone-800", "opacity-100", "scale-105", "shadow-sm");
+        }
       });
     }
 
@@ -348,17 +378,25 @@
       currentPhotoIdx = (idx + albumImages.length) % albumImages.length;
       
       const mainImg = document.getElementById("mainCarouselImg");
+      const mainBg = document.getElementById("mainCarouselBg");
       const counter = document.getElementById("photoCounter");
+      const photoUrl = `https://drive.google.com/thumbnail?id=${albumImages[currentPhotoIdx].id}&sz=w1200`;
       
       mainImg.style.opacity = "0";
+      if (mainBg) mainBg.style.opacity = "0";
+
       setTimeout(() => {
-        mainImg.src = `https://drive.google.com/thumbnail?id=${albumImages[currentPhotoIdx].id}&sz=w1200`;
+        mainImg.src = photoUrl;
+        if (mainBg) mainBg.src = photoUrl;
+
         mainImg.onload = () => {
           mainImg.style.opacity = "1";
+          if (mainBg) mainBg.style.opacity = "1";
         };
-      }, 250);
+      }, 200);
 
       counter.innerText = `${currentPhotoIdx + 1} / ${albumImages.length}`;
+      updateActiveThumb(currentPhotoIdx);
     }
 
     function nextPhoto() {
@@ -371,16 +409,45 @@
       resetAutoPlay();
     }
 
+    // 自動輪播：每 5 秒換下一張
     function startAutoPlay() {
+      if (albumImages.length <= 1) return;
+      clearInterval(autoPlayTimer);
       autoPlayTimer = setInterval(() => {
         showPhoto(currentPhotoIdx + 1);
-      }, 4000);
+      }, 5000);
     }
 
     function resetAutoPlay() {
       clearInterval(autoPlayTimer);
       startAutoPlay();
     }
+
+    // 手機觸控左右滑動手勢支援
+    (function initSwipeGesture() {
+      const carousel = document.getElementById("carouselContainer");
+      if (!carousel) return;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      carousel.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      carousel.addEventListener("touchend", (e) => {
+        const diffX = e.changedTouches[0].screenX - touchStartX;
+        const diffY = e.changedTouches[0].screenY - touchStartY;
+        // 確保為水平滑動而非垂直捲動頁面，且滑動距離超過 40px
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
+          if (diffX < 0) {
+            nextPhoto(); // 向左滑 -> 下一張
+          } else {
+            prevPhoto(); // 向右滑 -> 上一張
+          }
+        }
+      }, { passive: true });
+    })();
 
     // ----------------------------------------------------
     // 其他既有邏輯（倒數計時、表單連動、送出等）
