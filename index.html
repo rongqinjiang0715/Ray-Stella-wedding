@@ -24,8 +24,40 @@
 </head>
 <body class="bg-[#faf8f5] text-stone-800 antialiased selection:bg-rose-100 selection:text-stone-900 pb-16">
 
+  <!-- 頁面快速導覽 -->
+  <nav aria-label="快速導覽" class="fixed top-4 left-4 z-[60] flex items-center gap-1.5">
+    <a href="#top" title="首頁" aria-label="首頁，回到最上方"
+      class="w-10 h-10 sm:w-auto sm:px-3 rounded-full bg-white/90 text-stone-800 shadow-md backdrop-blur-md border border-white/50 flex items-center justify-center gap-1.5 hover:bg-white hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 transition">
+      <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path>
+      </svg>
+      <span class="hidden sm:inline text-xs">首頁</span>
+    </a>
+    <a href="#gallerySection" title="照片" aria-label="照片，前往照片牆"
+      class="w-10 h-10 sm:w-auto sm:px-3 rounded-full bg-white/90 text-stone-800 shadow-md backdrop-blur-md border border-white/50 flex items-center justify-center gap-1.5 hover:bg-white hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 transition">
+      <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m21 15-5-5L5 20"></path>
+      </svg>
+      <span class="hidden sm:inline text-xs">照片</span>
+    </a>
+    <a href="#rsvp" title="報名" aria-label="報名，前往出席回函"
+      class="w-10 h-10 sm:w-auto sm:px-3 rounded-full bg-white/90 text-stone-800 shadow-md backdrop-blur-md border border-white/50 flex items-center justify-center gap-1.5 hover:bg-white hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 transition">
+      <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16"></path><path d="m9 15 2 2 4-4"></path>
+      </svg>
+      <span class="hidden sm:inline text-xs">報名</span>
+    </a>
+    <a href="#rsvpLookup" title="查詢" aria-label="查詢，前往回函查詢"
+      class="w-10 h-10 sm:w-auto sm:px-3 rounded-full bg-white/90 text-stone-800 shadow-md backdrop-blur-md border border-white/50 flex items-center justify-center gap-1.5 hover:bg-white hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-700 transition">
+      <svg aria-hidden="true" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path>
+      </svg>
+      <span class="hidden sm:inline text-xs">查詢</span>
+    </a>
+  </nav>
+
   <!-- 1. 首頁主視覺橫幅 (Hero Section) -->
-  <header class="relative min-h-screen flex flex-col justify-center items-center text-center text-white px-4 pt-16 pb-10">
+  <header id="top" class="relative min-h-screen flex flex-col justify-center items-center text-center text-white px-4 pt-16 pb-10">
     <!-- 首頁主視覺僅使用 GAS 從指定首頁照片資料夾回傳的照片；尚未載入時顯示深色底 -->
     <div id="heroBg" class="absolute inset-0 bg-cover bg-center -z-10 bg-stone-900 transition-all duration-1000 ease-out">
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60 backdrop-blur-[0.5px]"></div>
@@ -99,7 +131,7 @@
   </section>
 
   <!-- 3. 動態照片牆 (讀取自照片牆資料夾) -->
-  <section id="gallerySection" class="hidden bg-stone-100/70 py-20 px-4 sm:px-6 border-y border-stone-200/50">
+  <section id="gallerySection" class="hidden scroll-mt-20 bg-stone-100/70 py-20 px-4 sm:px-6 border-y border-stone-200/50">
     <div class="max-w-4xl mx-auto text-center mb-8">
       <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Our Story</span>
       <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">Moments & Memories</h2>
@@ -136,8 +168,32 @@
     </div>
   </section>
 
+
+  <!-- RSVP 資料查詢：姓名或電話完整比對 -->
+  <section id="rsvpLookup" class="scroll-mt-20 max-w-xl mx-auto px-6 pt-16">
+    <div class="bg-white p-7 sm:p-9 rounded-2xl shadow-sm border border-stone-200/60">
+      <div class="text-center mb-6">
+        <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">RSVP Lookup</span>
+        <h2 class="text-xl sm:text-2xl font-serif-title mt-2 text-stone-800">查詢回函資料</h2>
+        <p class="text-xs text-stone-500 mt-2">輸入姓名或電話其中一項，須與報名資料完整相符。</p>
+      </div>
+      <form id="rsvpLookupForm" class="space-y-3" novalidate>
+        <label for="rsvpLookupQuery" class="sr-only">姓名或電話</label>
+        <input type="text" id="rsvpLookupQuery" maxlength="100" autocomplete="off"
+          placeholder="請輸入完整姓名或電話"
+          class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+        <button type="submit" id="rsvpLookupBtn"
+          class="w-full py-3 bg-stone-800 text-white rounded-xl text-xs sm:text-sm font-medium tracking-[0.15em] hover:bg-stone-900 transition disabled:opacity-50">
+          查詢報名資料
+        </button>
+      </form>
+      <p id="rsvpLookupStatus" role="status" aria-live="polite" class="hidden text-center text-sm mt-4"></p>
+      <div id="rsvpLookupResults" class="space-y-4 mt-4"></div>
+    </div>
+  </section>
+
   <!-- 4. RSVP 出席回函表單區塊 -->
-  <section id="rsvp" class="max-w-xl mx-auto py-24 px-6">
+  <section id="rsvp" class="scroll-mt-20 max-w-xl mx-auto py-24 px-6">
     <div class="text-center mb-10">
       <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Kindly Respond</span>
       <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">出席回函</h2>
@@ -147,16 +203,16 @@
     <!-- A. 表單正常填寫狀態 -->
     <form id="rsvpForm" novalidate class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-stone-200/60 space-y-6">
       
-      <!-- 第 1 題：男方親友 or 女方親友 (單選必填) -->
+      <!-- 第 1 題：男方 or 女方 (單選必填) -->
       <div>
         <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2.5 font-medium">您是哪一方的親友？ *</label>
         <div class="grid grid-cols-2 gap-4">
           <label class="flex items-center justify-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
-            <input type="radio" name="side" value="男方親友" checked class="mr-2 accent-stone-800">
+            <input type="radio" name="side" value="男方" checked class="mr-2 accent-stone-800">
             男方 (榮欽)
           </label>
           <label class="flex items-center justify-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
-            <input type="radio" name="side" value="女方親友" class="mr-2 accent-stone-800">
+            <input type="radio" name="side" value="女方" class="mr-2 accent-stone-800">
             女方 (雅琦)
           </label>
         </div>
@@ -181,11 +237,11 @@
         <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">出席調查 *</label>
         <div class="grid grid-cols-2 gap-4">
           <label class="flex items-center justify-center p-3 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
-            <input type="radio" name="attend" value="確定出席" checked class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(true)">
+            <input type="radio" name="attend" value="出席" checked class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(true)">
             確定出席
           </label>
           <label class="flex items-center justify-center p-3 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
-            <input type="radio" name="attend" value="禮到心意到" class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(false)">
+            <input type="radio" name="attend" value="不克出席" class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(false)">
             不克出席，心意祝福
           </label>
         </div>
@@ -230,6 +286,42 @@
         </div>
       </div>
 
+      <!-- 喜帖需求：電子與實體可複選；不需要為互斥選項 -->
+      <div class="border-t border-stone-100 pt-6 space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2.5 font-medium">是否需要喜帖？ *</label>
+          <div class="space-y-2.5">
+            <label class="flex items-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+              <input type="checkbox" id="invitationNone" checked class="mr-2 accent-stone-800"
+                onchange="window.toggleInvitationOption('none')">
+              不需要
+            </label>
+            <label class="flex items-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+              <input type="checkbox" id="invitationElectronic" class="mr-2 accent-stone-800"
+                onchange="window.toggleInvitationOption('electronic')">
+              我要電子喜帖
+            </label>
+            <div id="electronicInvitationDetails" class="hidden pl-6">
+              <label for="invitationEmail" class="block text-xs tracking-wider text-stone-600 mb-2 font-medium">電子信箱 *</label>
+              <input type="email" id="invitationEmail" maxlength="254" autocomplete="email"
+                placeholder="請輸入接收電子喜帖的信箱"
+                class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+            </div>
+            <label class="flex items-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+              <input type="checkbox" id="invitationPhysical" class="mr-2 accent-stone-800"
+                onchange="window.toggleInvitationOption('physical')">
+              我要實體喜帖
+            </label>
+            <div id="physicalInvitationDetails" class="hidden pl-6">
+              <label for="invitationAddress" class="block text-xs tracking-wider text-stone-600 mb-2 font-medium">收件地址 *</label>
+              <textarea id="invitationAddress" rows="2" maxlength="300" autocomplete="street-address"
+                placeholder="請輸入實體喜帖收件地址"
+                class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div>
         <label for="message" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">想對榮欽與雅琦說的話 / 其他備註</label>
         <textarea id="message" rows="3" placeholder="留下您的暖心祝福，若有其他過敏原或特殊需求也可在此註記..." class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm"></textarea>
@@ -242,6 +334,9 @@
       <!-- 提交成功後的提示與 LINE 邀請卡片 -->
       <div id="statusContainer" class="hidden space-y-4 pt-2">
         <div id="statusMsg" class="text-center text-sm font-medium"></div>
+        <div id="rsvpConfirmationCard" role="status" aria-live="polite"
+          class="hidden bg-stone-50 border border-stone-200 rounded-2xl p-5 text-left space-y-3">
+        </div>
         <div class="bg-[#06C755]/10 border border-[#06C755]/30 p-5 rounded-2xl text-center space-y-2.5">
           <p class="text-xs text-stone-600">加入婚禮官方 LINE，獲取第一手交通指引與當日照片推播：</p>
           <a href="https://lin.ee/R0pgrO0" target="_blank" rel="noopener noreferrer" class="line-link-btn inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#06C755] text-white rounded-xl text-xs font-medium tracking-wider hover:bg-[#05b34c] transition shadow-sm">
@@ -499,6 +594,39 @@
       if (details) details.style.display = show ? "block" : "none";
     };
 
+    window.toggleInvitationOption = function(option) {
+      const noInvitation = document.getElementById("invitationNone");
+      const electronic = document.getElementById("invitationElectronic");
+      const physical = document.getElementById("invitationPhysical");
+      const emailInput = document.getElementById("invitationEmail");
+      const addressInput = document.getElementById("invitationAddress");
+
+      if (option === "none" && noInvitation.checked) {
+        electronic.checked = false;
+        physical.checked = false;
+      } else if (option === "electronic" && electronic.checked) {
+        noInvitation.checked = false;
+      } else if (option === "physical" && physical.checked) {
+        noInvitation.checked = false;
+      }
+
+      if (noInvitation.checked) {
+        electronic.checked = false;
+        physical.checked = false;
+      }
+      if (!noInvitation.checked && !electronic.checked && !physical.checked) {
+        noInvitation.checked = true;
+      }
+
+      const showElectronic = electronic.checked && !noInvitation.checked;
+      const showPhysical = physical.checked && !noInvitation.checked;
+      document.getElementById("electronicInvitationDetails").classList.toggle("hidden", !showElectronic);
+      document.getElementById("physicalInvitationDetails").classList.toggle("hidden", !showPhysical);
+
+      if (!showElectronic) emailInput.value = "";
+      if (!showPhysical) addressInput.value = "";
+    };
+
     function updateBtnStates() {
       const hc = parseInt(document.getElementById('headcount').value, 10) || 1;
       const veg = parseInt(document.getElementById('vegetarian').value, 10) || 0;
@@ -551,7 +679,472 @@
 
     updateBtnStates();
 
-    // 提交表單至 Google Apps Script
+    // RSVP 送出：以 submissionId 做冪等重試，避免逾時或重複點擊造成重複列。
+    const RSVP_PENDING_KEY = "weddingRsvpPending_v1";
+    const RSVP_MAX_ATTEMPTS = 3;
+    const RSVP_REQUEST_TIMEOUT_MS = 35000;
+    let pendingRsvp = null;
+    let isSubmittingRsvp = false;
+
+    function createSubmissionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "rsvp_" + Date.now().toString(36) + "_" +
+        Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    }
+
+    function renderRsvpConfirmation(payload) {
+      const card = document.getElementById("rsvpConfirmationCard");
+      if (!card || !payload) return;
+
+      while (card.firstChild) card.removeChild(card.firstChild);
+
+      const heading = document.createElement("h3");
+      heading.className = "font-semibold text-stone-800 text-sm";
+      heading.textContent = "我們收到的回函資料";
+      card.appendChild(heading);
+
+      const list = document.createElement("dl");
+      list.className = "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-xs sm:text-sm";
+
+      const fields = [
+        ["親友方別", payload.side || "—"],
+        ["姓名", payload.name || "—"],
+        ["聯絡手機", payload.phone || "未填寫"],
+        ["出席狀態", payload.attend || "—"]
+      ];
+
+      const invitationOptions = Array.isArray(payload.invitationOptions)
+        ? payload.invitationOptions
+        : ["不需要"];
+      fields.push(["是否需要喜帖", invitationOptions.join("、") || "不需要"]);
+      if (invitationOptions.indexOf("電子喜帖") !== -1) {
+        fields.push(["電子信箱", payload.email || "—"]);
+      }
+      if (invitationOptions.indexOf("實體喜帖") !== -1) {
+        fields.push(["實體喜帖收件地址", payload.mailingAddress || "—"]);
+      }
+
+      if (payload.attend === "出席") {
+        fields.push(
+          ["出席人數", String(payload.headcount == null ? 0 : payload.headcount)],
+          ["素食餐點需求", String(payload.vegetarian == null ? 0 : payload.vegetarian)],
+          ["兒童座椅需求", String(payload.babyChairs == null ? 0 : payload.babyChairs)]
+        );
+      }
+      fields.push(["備註與祝福", payload.message || "無"]);
+
+      fields.forEach(function(field) {
+        const term = document.createElement("dt");
+        term.className = "text-stone-500 whitespace-nowrap";
+        term.textContent = field[0];
+
+        const value = document.createElement("dd");
+        value.className = "text-stone-800 break-words min-w-0";
+        value.textContent = field[1];
+
+        list.appendChild(term);
+        list.appendChild(value);
+      });
+      card.appendChild(list);
+
+      const note = document.createElement("p");
+      note.className = "border-t border-stone-200 pt-3 text-xs sm:text-sm text-stone-700 leading-relaxed";
+      note.textContent = "如需調整人數與需求，請重新填寫即可，系統會以最新資料為準，謝謝";
+      card.appendChild(note);
+
+      card.classList.remove("hidden");
+    }
+
+    function setRsvpStatus(message, type) {
+      const container = document.getElementById("statusContainer");
+      const msg = document.getElementById("statusMsg");
+      const confirmationCard = document.getElementById("rsvpConfirmationCard");
+      container.classList.remove("hidden");
+      if (type !== "success" && confirmationCard) {
+        confirmationCard.classList.add("hidden");
+      }
+      msg.innerText = message;
+      msg.className = type === "success"
+        ? "text-center text-sm text-emerald-600 block bg-emerald-50 py-3 rounded-xl"
+        : "text-center text-sm text-rose-500 block bg-rose-50 py-3 rounded-xl";
+    }
+
+    function lockRsvpFields(locked) {
+      document.querySelectorAll("#rsvpForm input, #rsvpForm textarea, #rsvpForm select, #rsvpForm button")
+        .forEach(el => {
+          if (el.id !== "submitBtn") el.disabled = locked;
+        });
+    }
+
+    function getPendingSubmission() {
+      try {
+        const raw = sessionStorage.getItem(RSVP_PENDING_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.id && parsed.payload ? parsed : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function savePendingSubmission() {
+      try {
+        sessionStorage.setItem(RSVP_PENDING_KEY, JSON.stringify(pendingRsvp));
+      } catch (err) {
+        // 若瀏覽器不允許 sessionStorage，當前頁面仍可使用記憶體中的同一 ID 重試。
+      }
+    }
+
+    function clearPendingSubmission() {
+      pendingRsvp = null;
+      try { sessionStorage.removeItem(RSVP_PENDING_KEY); } catch (err) {}
+    }
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function buildRsvpPayload() {
+      const sideVal = document.querySelector('input[name="side"]:checked')?.value;
+      const nameVal = document.getElementById("name").value.trim();
+      const phoneVal = document.getElementById("phone").value.trim();
+      const isAttending = document.querySelector('input[name="attend"]:checked')?.value === "出席";
+
+      if (!sideVal) return { error: "⚠️ 請選擇您是男方或女方" };
+      if (!nameVal) {
+        document.getElementById("name").focus();
+        return { error: "⚠️ 請填寫您的姓名" };
+      }
+      if (nameVal.length > 100) return { error: "姓名請勿超過 100 個字。" };
+      if (phoneVal.length > 30) return { error: "手機號碼請勿超過 30 個字。" };
+
+      const headcount = isAttending ? Number(document.getElementById("headcount").value) : 0;
+      const vegetarian = isAttending ? Number(document.getElementById("vegetarian").value) : 0;
+      const babyChairs = isAttending ? Number(document.getElementById("babyChairs").value) : 0;
+      const message = document.getElementById("message").value.trim();
+
+      const invitationOptions = [];
+      if (document.getElementById("invitationNone").checked) invitationOptions.push("不需要");
+      if (document.getElementById("invitationElectronic").checked) invitationOptions.push("電子喜帖");
+      if (document.getElementById("invitationPhysical").checked) invitationOptions.push("實體喜帖");
+      if (invitationOptions.length === 0) {
+        return { error: "請選擇是否需要喜帖。" };
+      }
+      if (invitationOptions.indexOf("不需要") !== -1 && invitationOptions.length > 1) {
+        return { error: "選擇「不需要」時，不能同時選擇其他喜帖。" };
+      }
+
+      let email = "";
+      let mailingAddress = "";
+      if (invitationOptions.indexOf("電子喜帖") !== -1) {
+        email = document.getElementById("invitationEmail").value.trim();
+        if (!email) {
+          document.getElementById("invitationEmail").focus();
+          return { error: "請輸入接收電子喜帖的電子信箱。" };
+        }
+        if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById("invitationEmail").focus();
+          return { error: "請輸入有效的電子信箱（最多 254 個字）。" };
+        }
+      }
+      if (invitationOptions.indexOf("實體喜帖") !== -1) {
+        mailingAddress = document.getElementById("invitationAddress").value.trim();
+        if (!mailingAddress) {
+          document.getElementById("invitationAddress").focus();
+          return { error: "請填寫實體喜帖收件地址。" };
+        }
+        if (mailingAddress.length > 300) {
+          document.getElementById("invitationAddress").focus();
+          return { error: "收件地址請勿超過 300 個字。" };
+        }
+      }
+
+      if (message.length > 1000) return { error: "留言請勿超過 1000 個字。" };
+      if (isAttending &&
+          (!Number.isInteger(headcount) || headcount < 1 || headcount > 50 ||
+           !Number.isInteger(vegetarian) || vegetarian < 0 || vegetarian > 50 ||
+           !Number.isInteger(babyChairs) || babyChairs < 0 || babyChairs > 50 ||
+           vegetarian + babyChairs > headcount)) {
+        return { error: "請確認出席人數與素食、兒童座椅需求（需求總數不得大於出席人數，單項最多 50 人）。" };
+      }
+
+      return {
+        payload: {
+          side: sideVal,
+          name: nameVal,
+          phone: phoneVal || "未填寫",
+          attend: isAttending ? "出席" : "不克出席",
+          headcount: headcount,
+          vegetarian: vegetarian,
+          babyChairs: babyChairs,
+          message: message,
+          invitationOptions: invitationOptions,
+          email: email,
+          mailingAddress: mailingAddress
+        }
+      };
+    }
+
+    async function sendPendingRsvp() {
+      if (!pendingRsvp || isSubmittingRsvp) return;
+      isSubmittingRsvp = true;
+
+      const submitBtn = document.getElementById("submitBtn");
+      lockRsvpFields(true);
+      submitBtn.disabled = true;
+      submitBtn.innerText = "資料傳送中...";
+      document.getElementById("statusContainer").classList.add("hidden");
+      document.getElementById("rsvpConfirmationCard").classList.add("hidden");
+
+      let lastError = null;
+      let shouldRetry = true;
+
+      for (let attempt = 0; attempt < RSVP_MAX_ATTEMPTS; attempt++) {
+        let controller = null;
+        let timeoutId = null;
+        try {
+          controller = new AbortController();
+          timeoutId = setTimeout(() => controller.abort(), RSVP_REQUEST_TIMEOUT_MS);
+
+          const response = await fetch(GAS_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              ...pendingRsvp.payload,
+              submissionId: pendingRsvp.id
+            }),
+            signal: controller.signal
+          });
+
+          const responseText = await response.text();
+          let result;
+          try {
+            result = JSON.parse(responseText);
+          } catch (parseError) {
+            const error = new Error("伺服器回覆格式無法辨識。");
+            error.retryable = true;
+            throw error;
+          }
+
+          if (!response.ok) {
+            const error = new Error("伺服器暫時無法處理回函。");
+            error.retryable = true;
+            throw error;
+          }
+
+          if (result && result.result === "success") {
+            // 只有後台明確回覆 success 時，才顯示已收到的資料卡片。
+            renderRsvpConfirmation(pendingRsvp.payload);
+            clearPendingSubmission();
+            lockRsvpFields(false);
+            document.getElementById("rsvpForm").reset();
+            document.getElementById("headcount").value = "1";
+            document.getElementById("vegetarian").value = "0";
+            document.getElementById("babyChairs").value = "0";
+            window.toggleAttendDetails(true);
+            window.toggleInvitationOption("sync");
+            updateBtnStates();
+            setRsvpStatus(
+              result.replaced
+                ? "❤️ 已更新您先前的回函，舊資料已存入「被覆蓋回覆」。感謝您的回覆！"
+                : "❤️ 感謝您的回覆！榮欽與雅琦期待與您相聚。",
+              "success"
+            );
+            submitBtn.disabled = false;
+            submitBtn.innerText = "確認送出回函";
+            isSubmittingRsvp = false;
+            return;
+          }
+
+          const serverError = new Error(
+            result && result.message ? result.message : "回函未能寫入，請稍後再試。"
+          );
+          serverError.retryable = !result || result.retryable !== false;
+          throw serverError;
+        } catch (err) {
+          lastError = err;
+          shouldRetry = err.retryable !== false;
+          if (!shouldRetry || attempt === RSVP_MAX_ATTEMPTS - 1) break;
+          await wait(800 * Math.pow(2, attempt));
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+        }
+      }
+
+      if (!shouldRetry) {
+        clearPendingSubmission();
+        lockRsvpFields(false);
+        submitBtn.disabled = false;
+        submitBtn.innerText = "確認送出回函";
+        setRsvpStatus((lastError && lastError.message) || "資料有誤，請檢查後再送出。", "error");
+      } else {
+        // 結果不明時保留相同 submissionId 與表單內容，只允許重試原回函，
+        // 以免伺服器已寫入但回應遺失時，使用者重新填寫造成重複紀錄。
+        submitBtn.disabled = false;
+        submitBtn.innerText = "重試確認送出";
+        setRsvpStatus(
+          "目前無法確認伺服器是否已收到回函。請按「重試確認送出」；系統會使用相同識別碼避免重複登記。"
+          + (lastError && lastError.name === "AbortError" ? "（連線逾時）" : ""),
+          "error"
+        );
+      }
+
+      isSubmittingRsvp = false;
+    }
+
+    // 回函查詢：只將完整姓名或電話傳到 GAS，後台執行全字串比對。
+    const lookupForm = document.getElementById("rsvpLookupForm");
+    const lookupInput = document.getElementById("rsvpLookupQuery");
+    const lookupButton = document.getElementById("rsvpLookupBtn");
+    const lookupStatus = document.getElementById("rsvpLookupStatus");
+    const lookupResults = document.getElementById("rsvpLookupResults");
+
+    function showLookupStatus(message, isError) {
+      lookupStatus.innerText = message;
+      lookupStatus.className = "text-center text-sm mt-4 " +
+        (isError ? "text-rose-600" : "text-stone-600");
+    }
+
+    function renderLookupResults(matches) {
+      lookupResults.innerHTML = "";
+      if (!matches.length) {
+        showLookupStatus("查無相符的報名資料，請確認姓名或電話是否完整且正確。", false);
+        return;
+      }
+
+      showLookupStatus(`找到 ${matches.length} 筆相符資料。`, false);
+      const fields = [
+        ["提交時間", "submittedAt"],
+        ["男女方", "side"],
+        ["姓名", "name"],
+        ["電話", "phone"],
+        ["是否出席", "attend"],
+        ["出席人數", "headcount"],
+        ["素食人數", "vegetarian"],
+        ["嬰兒座椅數量", "babyChairs"],
+        ["備註與祝福", "message"]
+      ];
+
+      matches.forEach((record, index) => {
+        const card = document.createElement("article");
+        card.className = "bg-stone-50 border border-stone-200 rounded-xl p-4 sm:p-5";
+        const heading = document.createElement("h3");
+        heading.className = "font-medium text-stone-800 text-sm mb-3";
+        heading.textContent = matches.length > 1 ? `相符回函 ${index + 1}` : "報名資料";
+        card.appendChild(heading);
+
+        const list = document.createElement("dl");
+        list.className = "grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-xs sm:text-sm";
+        fields.forEach(([label, key]) => {
+          const term = document.createElement("dt");
+          term.className = "text-stone-500 whitespace-nowrap";
+          term.textContent = label;
+          const value = document.createElement("dd");
+          value.className = "text-stone-800 break-words min-w-0";
+          value.textContent = record[key] || "—";
+          list.appendChild(term);
+          list.appendChild(value);
+        });
+        card.appendChild(list);
+        lookupResults.appendChild(card);
+      });
+    }
+
+    lookupForm.addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const query = lookupInput.value.trim();
+      lookupResults.innerHTML = "";
+      if (!query) {
+        showLookupStatus("請輸入完整姓名或電話。", true);
+        lookupInput.focus();
+        return;
+      }
+
+      lookupButton.disabled = true;
+      lookupButton.innerText = "查詢中...";
+      lookupStatus.className = "hidden";
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 25000);
+        let response;
+        try {
+          response = await fetch(GAS_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "lookup", query: query }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timeout);
+        }
+
+        const responseText = await response.text();
+        let result;
+        try {
+          result = JSON.parse(responseText);
+        } catch (parseError) {
+          throw new Error("伺服器回覆格式無法辨識，請稍後再試。");
+        }
+
+        if (!response.ok || !result || result.result !== "success") {
+          throw new Error((result && result.message) || "查詢暫時無法完成，請稍後再試。");
+        }
+        renderLookupResults(Array.isArray(result.matches) ? result.matches : []);
+      } catch (error) {
+        console.error("回函查詢失敗：", error);
+        showLookupStatus(
+          error.name === "AbortError" ? "查詢逾時，請稍後再試。" : (error.message || "查詢失敗，請稍後再試。"),
+          true
+        );
+      } finally {
+        lookupButton.disabled = false;
+        lookupButton.innerText = "查詢報名資料";
+      }
+    });
+
+    // 若剛才送出後關閉或重新整理頁面，恢復待確認資料與同一個識別碼。
+    pendingRsvp = getPendingSubmission();
+    if (pendingRsvp) {
+      // 顯示已保存的內容，讓重新整理後的使用者知道正在確認哪一筆回函。
+      const saved = pendingRsvp.payload;
+      const sideRadio = Array.from(document.querySelectorAll('input[name="side"]'))
+        .find(el => el.value === saved.side);
+      const savedAttend = saved.attend === "確定出席" ? "出席"
+        : (saved.attend === "禮到心意到" ? "不克出席" : saved.attend);
+      const attendRadio = Array.from(document.querySelectorAll('input[name="attend"]'))
+        .find(el => el.value === savedAttend);
+      if (sideRadio) sideRadio.checked = true;
+      if (attendRadio) attendRadio.checked = true;
+      document.getElementById("name").value = saved.name || "";
+      document.getElementById("phone").value = saved.phone === "未填寫" ? "" : (saved.phone || "");
+      document.getElementById("message").value = saved.message || "";
+      document.getElementById("headcount").value = String(saved.headcount || 1);
+      document.getElementById("vegetarian").value = String(saved.vegetarian || 0);
+      document.getElementById("babyChairs").value = String(saved.babyChairs || 0);
+
+      if (!Array.isArray(saved.invitationOptions)) {
+        // 舊版待確認資料沒有喜帖欄位，沿用預設「不需要」。
+        saved.invitationOptions = ["不需要"];
+      }
+      const savedInvitationOptions = saved.invitationOptions;
+      document.getElementById("invitationNone").checked = savedInvitationOptions.indexOf("不需要") !== -1;
+      document.getElementById("invitationElectronic").checked = savedInvitationOptions.indexOf("電子喜帖") !== -1;
+      document.getElementById("invitationPhysical").checked = savedInvitationOptions.indexOf("實體喜帖") !== -1;
+      document.getElementById("invitationEmail").value = saved.email || "";
+      document.getElementById("invitationAddress").value = saved.mailingAddress || "";
+      window.toggleInvitationOption("sync");
+
+      window.toggleAttendDetails(savedAttend === "出席");
+      updateBtnStates();
+
+      lockRsvpFields(true);
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.innerText = "重試確認送出";
+      setRsvpStatus("偵測到尚未確認完成的回函。請按「重試確認送出」確認結果。", "error");
+    }
+
     document.getElementById("rsvpForm").addEventListener("submit", function(e) {
       e.preventDefault();
 
@@ -560,70 +1153,24 @@
         return;
       }
 
-      const sideVal = document.querySelector('input[name="side"]:checked')?.value;
-      const nameVal = document.getElementById("name").value.trim();
-      const phoneVal = document.getElementById("phone").value.trim();
-      const submitBtn = document.getElementById("submitBtn");
-      const statusContainer = document.getElementById("statusContainer");
-      const statusMsg = document.getElementById("statusMsg");
-
-      // 必填驗證：親友類別與姓名
-      if (!sideVal) {
-        statusContainer.classList.remove("hidden");
-        statusMsg.innerText = "⚠️ 請選擇您是男方或女方親友";
-        statusMsg.className = "text-center text-sm text-rose-500 block bg-rose-50 py-2.5 rounded-xl";
-        return;
-      }
-      if (!nameVal) {
-        statusContainer.classList.remove("hidden");
-        statusMsg.innerText = "⚠️ 請填寫您的姓名";
-        statusMsg.className = "text-center text-sm text-rose-500 block bg-rose-50 py-2.5 rounded-xl";
-        document.getElementById("name").focus();
+      // 已有待確認的回函時，只能用原資料與原 ID 重試。
+      if (pendingRsvp) {
+        sendPendingRsvp();
         return;
       }
 
-      const isAttending = document.querySelector('input[name="attend"]:checked').value === "確定出席";
+      const built = buildRsvpPayload();
+      if (built.error) {
+        setRsvpStatus(built.error, "error");
+        return;
+      }
 
-      submitBtn.disabled = true;
-      submitBtn.innerText = "資料傳送中...";
-      statusContainer.classList.add("hidden");
-
-      const payload = {
-        side: sideVal,
-        name: nameVal,
-        phone: phoneVal || "未填寫",
-        attend: isAttending ? "確定出席" : "禮到心意到",
-        headcount: isAttending ? parseInt(document.getElementById("headcount").value, 10) : 0,
-        vegetarian: isAttending ? parseInt(document.getElementById("vegetarian").value, 10) : 0,
-        babyChairs: isAttending ? parseInt(document.getElementById("babyChairs").value, 10) : 0,
-        message: document.getElementById("message").value.trim()
+      pendingRsvp = {
+        id: createSubmissionId(),
+        payload: built.payload
       };
-
-      fetch(GAS_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      })
-      .then(() => {
-        statusContainer.classList.remove("hidden");
-        statusMsg.innerText = "❤️ 感謝您的回覆！榮欽與雅琦期待與您相聚。";
-        statusMsg.className = "text-center text-sm text-emerald-600 block bg-emerald-50 py-3 rounded-xl";
-        document.getElementById("rsvpForm").reset();
-        document.getElementById("headcount").value = "1";
-        document.getElementById("vegetarian").value = "0";
-        document.getElementById("babyChairs").value = "0";
-        updateBtnStates();
-      })
-      .catch((err) => {
-        console.error("傳送出錯：", err);
-        statusContainer.classList.remove("hidden");
-        statusMsg.innerText = "送出失敗，請確認網路連線或直接與新人聯繫。";
-        statusMsg.className = "text-center text-sm text-rose-500 block bg-rose-50 py-3 rounded-xl";
-      })
-      .finally(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "確認送出回函";
-      });
+      savePendingSubmission();
+      sendPendingRsvp();
     });
   </script>
 </body>
