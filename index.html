@@ -815,8 +815,10 @@
     if (hotelMapLink && imageLightbox && imageLightboxImg) {
       hotelMapLink.addEventListener("click", function(event) {
         event.preventDefault();
-        imageLightboxImg.src = hotelMapLink.dataset.fullImageSrc ||
-          document.getElementById("hotelMapImage").src;
+        const mapImageEl = document.getElementById("hotelMapImage");
+        imageLightboxImg.src = mapImageEl
+          ? (mapImageEl.currentSrc || mapImageEl.src)
+          : hotelMapLink.href;
         imageLightbox.classList.remove("hidden");
         imageLightbox.setAttribute("aria-hidden", "false");
         document.body.classList.add("overflow-hidden");
@@ -865,9 +867,7 @@
               mapImageEl.onerror = function() {
                 mapImageEl.onerror = null;
                 mapImageEl.src = "./howard-hotel-map.jpg";
-                mapImageLinkEl.dataset.fullImageSrc = "./howard-hotel-map.jpg";
               };
-              mapImageLinkEl.dataset.fullImageSrc = `https://drive.google.com/uc?export=view&id=${driveId}`;
               mapImageEl.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
             }
           }
