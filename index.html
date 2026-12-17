@@ -20,6 +20,15 @@
     /* 隱藏縮圖橫向捲軸，讓外觀更乾淨 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* 只能降低一般使用者直接拖曳／長按另存圖片的便利性，不能防止截圖或開發者工具下載。 */
+    .image-protection,
+    .image-protection img,
+    img.image-protection {
+      -webkit-user-drag: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
   </style>
 </head>
 <body class="bg-[#faf8f5] text-stone-800 antialiased selection:bg-rose-100 selection:text-stone-900 pb-16">
@@ -40,7 +49,7 @@
         <path d="M5 16V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9"></path>
         <path d="M5 11h14M7 16h.01M17 16h.01M5 16l-1 3h3M19 16l1 3h-3"></path>
       </svg>
-      <span>交通</span>
+      <span class="hidden sm:inline">交通</span>
     </a>
     <a href="#gallerySection" aria-label="照片牆" title="照片"
       class="flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs hover:bg-white/15 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
@@ -66,7 +75,7 @@
   <!-- 1. 首頁主視覺橫幅 (Hero Section) -->
   <header id="top" class="relative min-h-screen flex flex-col justify-center items-center text-center text-white px-4 pt-16 pb-10">
     <!-- 首頁主視覺僅使用 GAS 從指定首頁照片資料夾回傳的照片；尚未載入時顯示深色底 -->
-    <div id="heroBg" class="absolute inset-0 bg-cover bg-center -z-10 bg-stone-900 transition-all duration-1000 ease-out">
+    <div id="heroBg" class="image-protection absolute inset-0 bg-cover bg-center -z-10 bg-stone-900 transition-all duration-1000 ease-out">
       <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60 backdrop-blur-[0.5px]"></div>
     </div>
 
@@ -118,6 +127,14 @@
         <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">Date & Time</h3>
         <p class="text-stone-700 font-medium text-base">2027 年 03 月 06 日 (星期六)</p>
         <p class="text-sm mt-2 text-stone-500">11:30 賓客入席 ｜ 12:00 準時開席</p>
+        <div class="mt-4">
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E6%A6%AE%E6%AC%BD%E8%88%87%E9%9B%85%E7%90%A6%E5%A9%9A%E5%AE%B4&amp;dates=20270306T033000Z%2F20270306T063000Z&amp;details=11%3A30+%E8%B3%93%E5%AE%A2%E5%85%A5%E5%B8%AD%EF%BC%8C12%3A00+%E6%BA%96%E6%99%82%E9%96%8B%E5%B8%AD%E3%80%82%E5%A9%9A%E5%AE%B4%E5%9C%B0%E9%BB%9E%EF%BC%9A%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%E3%80%82%E5%8F%AF%E4%BD%BF%E7%94%A8%E5%9C%B0%E5%9C%96%E8%A6%8F%E5%8A%83%E5%89%8D%E5%BE%80%E8%B7%AF%E7%B7%9A%E3%80%82&amp;location=%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%2C+407+%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E7%A6%8F%E5%AE%89%E9%87%8C%E5%AE%89%E5%92%8C%E8%B7%AF+129+%E8%99%9F&amp;ctz=Asia%2FTaipei"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 border border-stone-300 rounded-full px-4 py-1.5 hover:border-stone-500 transition">
+            加入我的行事曆 ↗
+          </a>
+        </div>
       </div>
 
       <div id="map" class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200/60 flex flex-col justify-center scroll-mt-24">
@@ -125,7 +142,48 @@
         <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">交通與地圖資訊</h3>
         <p class="text-stone-700 font-medium text-base">台中福華大飯店 17F</p>
         <p class="text-sm mt-1 text-stone-500">407 臺中市西屯區福安里安和路 129 號</p>
-        <p class="text-xs mt-2 text-stone-500">可透過下方 Google 地圖按鈕規劃前往路線。</p>
+        <a id="hotelMapImageLink" href="./howard-hotel-map.jpg"
+           aria-haspopup="dialog"
+           aria-controls="imageLightbox"
+           aria-label="放大查看台中福華大飯店周邊地圖"
+           title="點擊放大查看飯店周邊地圖"
+           class="image-protection mt-4 block cursor-zoom-in overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+          <img id="hotelMapImage" draggable="false"
+            src="./howard-hotel-map.jpg"
+            alt="台中福華大飯店周邊交通地圖"
+            loading="eager"
+            decoding="async"
+            class="image-protection block h-auto w-full object-contain">
+        </a>
+        <p class="mt-1 text-center text-[11px] text-stone-400">飯店周邊地圖，點擊可開啟大圖</p>
+        <details class="mt-4 rounded-xl border border-stone-200 p-3 text-left">
+          <summary class="cursor-pointer text-xs font-semibold text-stone-700">大眾運輸資訊</summary>
+          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-stone-600">
+            <li><span class="font-semibold text-stone-700">國道客運：</span>跨縣市前來可考慮搭乘統聯客運至「中港轉運站」，下車後步行約 8 分鐘即可抵達飯店。</li>
+            <li><span class="font-semibold text-stone-700">高鐵：</span>高鐵台中站 6 號出口搭乘 161 高鐵快捷公車，於「福安站」下車，步行約 5 分鐘。</li>
+            <li><span class="font-semibold text-stone-700">台鐵／捷運／市區公車：</span>從台中火車站或捷運市政府站轉乘台灣大道路廊公車 300–309，於「福安站」下車，步行約 3 分鐘；搭乘 300–309 路公車亦可於福安站下車。</li>
+          </ul>
+        </details>
+
+        <details class="mt-3 rounded-xl border border-stone-200 p-3 text-left">
+          <summary class="cursor-pointer text-xs font-semibold text-stone-700">自行開車與停車資訊</summary>
+          <div class="mt-3 space-y-3 text-xs leading-relaxed text-stone-600">
+            <p><span class="font-semibold text-stone-700">國道一號：</span>由台中交流道往沙鹿方向下，沿台灣大道至安和路右轉，直行約 50 公尺。</p>
+            <p><span class="font-semibold text-stone-700">國道三號：</span>由龍井交流道往台中市方向下，遇西屯路左轉、至台灣大道右轉，再左轉安和路，直行約 50 公尺。</p>
+            <p>
+              <span class="font-semibold text-stone-700">停車：</span>
+              <a href="https://maps.app.goo.gl/iLbK4BT1nL8uL18K6"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="在 Google 地圖查看福華平面停車場"
+                 class="font-medium text-stone-700 underline underline-offset-2 hover:text-stone-900">
+                福華平面停車場
+              </a>
+              （免費）。
+            </p>
+          </div>
+        </details>
+
         <div class="mt-4">
           <a href="https://www.google.com/maps/search/?api=1&query=台中市西屯區安和路129號台中福華大飯店" 
              target="_blank" 
@@ -134,6 +192,10 @@
             開啟 Google 地圖查看前往路線 ↗
           </a>
         </div>
+        <a href="https://howard-hotels.tw/traffic-information/" target="_blank" rel="noopener noreferrer"
+          class="mt-2 text-[11px] text-stone-400 hover:text-stone-600 underline underline-offset-2">
+          查看飯店官方交通資訊 ↗
+        </a>
       </div>
     </div>
   </section>
@@ -147,16 +209,16 @@
     </div>
 
     <!-- 主展示輪播播放器：底層為同張照片放大模糊融合背景，上層為完整不裁切原圖 -->
-    <div id="carouselContainer" class="max-w-2xl mx-auto relative rounded-3xl overflow-hidden shadow-lg bg-stone-800 flex items-center justify-center aspect-[4/5] sm:aspect-[16/10] mb-4 touch-pan-y select-none">
+    <div id="carouselContainer" class="image-protection max-w-2xl mx-auto relative rounded-3xl overflow-hidden shadow-lg bg-stone-800 flex items-center justify-center aspect-[4/5] sm:aspect-[16/10] mb-4 touch-pan-y select-none">
       
       <!-- 底層：同張照片的模糊延伸背景，消除留白邊緣的突兀感 -->
-      <img id="mainCarouselBg" referrerpolicy="no-referrer" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 brightness-90 saturate-125 transition-opacity duration-500 opacity-0 pointer-events-none">
+      <img id="mainCarouselBg" draggable="false" referrerpolicy="no-referrer" src="" alt="" aria-hidden="true" class="image-protection absolute inset-0 w-full h-full object-cover blur-2xl scale-110 brightness-90 saturate-125 transition-opacity duration-500 opacity-0 pointer-events-none">
       
       <!-- 柔光遮罩微調，讓前景照片更立體突出 -->
       <div class="absolute inset-0 bg-black/15 pointer-events-none"></div>
 
       <!-- 上層：完整等比例顯示的清晰主照片 -->
-      <img id="mainCarouselImg" referrerpolicy="no-referrer" src="" alt="婚紗相片" class="relative z-10 w-full h-full object-contain drop-shadow-md transition-opacity duration-500 opacity-0 pointer-events-none">
+      <img id="mainCarouselImg" draggable="false" referrerpolicy="no-referrer" src="" alt="婚紗相片" class="image-protection relative z-10 w-full h-full object-contain drop-shadow-md transition-opacity duration-500 opacity-0 pointer-events-none">
       
       <button type="button" aria-label="上一張" onclick="prevPhoto()" class="z-20 absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/75 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow active:scale-95">
         ‹
@@ -205,7 +267,7 @@
     <div class="text-center mb-10">
       <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Kindly Respond</span>
       <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">出席回函</h2>
-      <p id="deadlineNote" class="text-xs text-stone-400 mt-2">請於 2027 年 02 月 10 日前填寫，誠摯邀請您見證 Ray 與 Stella 的幸福時刻</p>
+      <p id="deadlineNote" class="text-xs text-stone-400 mt-2">請於 2027 年 02 月 09 日 23:59:59（台北時間）前填寫，誠摯邀請您見證 Ray 與 Stella 的幸福時刻</p>
     </div>
 
     <!-- A. 表單正常填寫狀態 -->
@@ -397,6 +459,17 @@
     </a>
   </aside>
 
+  <!-- 點擊飯店地圖後顯示站內放大檢視，不直接導向原始圖片檔 -->
+  <div id="imageLightbox" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+    role="dialog" aria-modal="true" aria-label="放大檢視飯店周邊地圖" aria-hidden="true">
+    <button id="closeImageLightbox" type="button" aria-label="關閉地圖放大檢視"
+      class="absolute right-4 top-4 z-10 w-11 h-11 rounded-full bg-white/90 text-stone-900 text-2xl shadow hover:bg-white">
+      ×
+    </button>
+    <img id="imageLightboxImg" src="" alt="台中福華大飯店周邊交通地圖放大檢視"
+      draggable="false" class="image-protection max-h-[92vh] max-w-[96vw] object-contain">
+  </div>
+
   <!-- 邏輯腳本 -->
   <script>
     const LINE_OFFICIAL_URL = "https://lin.ee/R0pgrO0";
@@ -404,7 +477,63 @@
 
     const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwRoD0jXJfYl-FL8ze3rk-oFFuJuNesEAyeKihV1-ETxqFrW8hdRa3m4OhXsY0Aoup0/exec";
     const weddingDate = new Date("2027-03-06T12:00:00").getTime();
-    const rsvpDeadline = new Date("2027-02-10T23:59:59").getTime();
+    // 台北時間 2027/02/09 23:59:59 截止；使用次日 00:00 作為不含端點的截止時刻。
+    const rsvpDeadline = new Date("2027-02-10T00:00:00+08:00").getTime();
+
+    // 防止一般使用者直接以右鍵選單另存或拖曳圖片；這不是可破解式的存取控制。
+    document.addEventListener("contextmenu", function(event) {
+      const target = event.target;
+      if (target && typeof target.closest === "function" &&
+          target.closest("img, .image-protection, #heroBg, #carouselContainer")) {
+        event.preventDefault();
+      }
+    });
+    document.addEventListener("dragstart", function(event) {
+      const target = event.target;
+      if (target && typeof target.closest === "function" &&
+          target.closest("img, .image-protection, #heroBg, #carouselContainer")) {
+        event.preventDefault();
+      }
+    });
+
+    const hotelMapLink = document.getElementById("hotelMapImageLink");
+    const imageLightbox = document.getElementById("imageLightbox");
+    const imageLightboxImg = document.getElementById("imageLightboxImg");
+    const closeImageLightboxBtn = document.getElementById("closeImageLightbox");
+
+    function closeImageLightbox() {
+      if (!imageLightbox) return;
+      imageLightbox.classList.add("hidden");
+      imageLightbox.setAttribute("aria-hidden", "true");
+      if (imageLightboxImg) imageLightboxImg.src = "";
+      document.body.classList.remove("overflow-hidden");
+      if (hotelMapLink) hotelMapLink.focus();
+    }
+
+    if (hotelMapLink && imageLightbox && imageLightboxImg) {
+      hotelMapLink.addEventListener("click", function(event) {
+        event.preventDefault();
+        imageLightboxImg.src = hotelMapLink.dataset.fullImageSrc ||
+          document.getElementById("hotelMapImage").src;
+        imageLightbox.classList.remove("hidden");
+        imageLightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("overflow-hidden");
+        if (closeImageLightboxBtn) closeImageLightboxBtn.focus();
+      });
+
+      imageLightbox.addEventListener("click", function(event) {
+        if (event.target === imageLightbox) closeImageLightbox();
+      });
+    }
+
+    if (closeImageLightboxBtn) {
+      closeImageLightboxBtn.addEventListener("click", closeImageLightbox);
+    }
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && imageLightbox && !imageLightbox.classList.contains("hidden")) {
+        closeImageLightbox();
+      }
+    });
 
     // ----------------------------------------------------
     // 分流讀取：首頁大圖 vs 照片牆
@@ -424,7 +553,24 @@
             heroEl.style.backgroundImage = `url('${heroUrl}')`;
           }
 
-          // 2. 設定照片牆相簿 (照片牆資料夾的所有照片)
+          // 2. 從 Apps Script 回傳的 Google Drive 圖片 ID 顯示飯店地圖。
+          // 若 Drive 圖片無法直接載入，退回 GitHub 專案中的本地地圖圖片。
+          if (res.mapImage) {
+            const mapImageEl = document.getElementById("hotelMapImage");
+            const mapImageLinkEl = document.getElementById("hotelMapImageLink");
+            if (mapImageEl && mapImageLinkEl) {
+              const driveId = encodeURIComponent(res.mapImage);
+              mapImageEl.onerror = function() {
+                mapImageEl.onerror = null;
+                mapImageEl.src = "./howard-hotel-map.jpg";
+                mapImageLinkEl.dataset.fullImageSrc = "./howard-hotel-map.jpg";
+              };
+              mapImageLinkEl.dataset.fullImageSrc = `https://drive.google.com/uc?export=view&id=${driveId}`;
+              mapImageEl.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
+            }
+          }
+
+          // 3. 設定照片牆相簿 (照片牆資料夾的所有照片)
           if (res.galleryImages && res.galleryImages.length > 0) {
             albumImages = res.galleryImages;
             document.getElementById("gallerySection").classList.remove("hidden");
@@ -449,13 +595,13 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("aria-label", `查看第 ${idx + 1} 張相片`);
-        btn.className = "thumb-item shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-stone-200 cursor-pointer transition-all duration-300 border-2 border-transparent opacity-45 hover:opacity-85";
+        btn.className = "image-protection thumb-item shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-stone-200 cursor-pointer transition-all duration-300 border-2 border-transparent opacity-45 hover:opacity-85";
         btn.onclick = () => {
           showPhoto(idx);
           resetAutoPlay();
         };
         btn.innerHTML = `
-          <img referrerpolicy="no-referrer" src="${thumbUrl}" loading="lazy" class="w-full h-full object-cover pointer-events-none" alt="縮圖 ${idx + 1}">
+          <img draggable="false" referrerpolicy="no-referrer" src="${thumbUrl}" loading="lazy" class="image-protection w-full h-full object-cover pointer-events-none" alt="縮圖 ${idx + 1}">
         `;
         grid.appendChild(btn);
       });
@@ -566,7 +712,7 @@
       const expiredEl = document.getElementById("expiredCard");
       const noteEl = document.getElementById("deadlineNote");
 
-      if (now > rsvpDeadline) {
+      if (now >= rsvpDeadline) {
         if (formEl) formEl.classList.add("hidden");
         if (expiredEl) expiredEl.classList.remove("hidden");
         if (noteEl) noteEl.innerText = "線上回函已截止，感謝您的關注與祝福";
