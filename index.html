@@ -330,7 +330,6 @@
         transition-duration: .01ms !important;
       }
     }
-
   </style>
 </head>
 <body class="bg-[#faf8f5] text-stone-800 antialiased selection:bg-rose-100 selection:text-stone-900 pb-16">
@@ -430,7 +429,7 @@
         <p class="text-stone-700 font-medium text-base">2027 年 03 月 06 日 (星期六)</p>
         <p class="text-sm mt-2 text-stone-500">11:30 賓客入席 ｜ 12:00 準時開席</p>
         <div class="mt-4">
-          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E6%A6%AE%E6%AC%BD%E8%88%87%E9%9B%85%E7%90%A6%E5%A9%9A%E5%AE%B4&amp;dates=20270306T033000Z%2F20270306T063000Z&amp;details=11%3A30+%E8%B3%93%E5%AE%A2%E5%85%A5%E5%B8%AD%EF%BC%8C12%3A00+%E6%BA%96%E6%99%82%E9%96%8B%E5%B8%AD%E3%80%82%E5%A9%9A%E5%AE%B4%E5%9C%B0%E9%BB%9E%EF%BC%9A%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%E3%80%82%E5%8F%AF%E4%BD%BF%E7%94%A8%E5%9C%B0%E5%9C%96%E8%A6%8F%E5%8A%83%E5%89%8D%E5%BE%80%E8%B7%AF%E7%B7%9A%E3%80%82&amp;location=%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%2C+407+%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E7%A6%8F%E5%AE%89%E9%87%8C%E5%AE%89%E5%92%8C%E8%B7%AF+129+%E8%99%9F&amp;ctz=Asia%2FTaipei"
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E6%A6%AE%E6%AC%BD%E8%88%87%E9%9B%85%E7%90%A6%E5%A9%9A%E5%AE%B4&dates=20270306T033000Z%2F20270306T063000Z&details=11%3A30+%E8%B3%93%E5%AE%A2%E5%85%A5%E5%B8%AD%EF%BC%8C12%3A00+%E6%BA%96%E6%99%82%E9%96%8B%E5%B8%AD%E3%80%82%E5%A9%9A%E5%AE%B4%E5%9C%B0%E9%BB%9E%EF%BC%9A%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%E3%80%82%E5%8F%AF%E4%BD%BF%E7%94%A8%E5%9C%B0%E5%9C%96%E8%A6%8F%E5%8A%83%E5%89%8D%E5%BE%80%E8%B7%AF%E7%B7%9A%E3%80%82&location=%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%2C+407+%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E7%A6%8F%E5%AE%89%E9%87%8C%E5%AE%89%E5%92%8C%E8%B7%AF+129+%E8%99%9F&ctz=Asia%2FTaipei"
              target="_blank"
              rel="noopener noreferrer"
              class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 border border-stone-300 rounded-full px-4 py-1.5 hover:border-stone-500 transition">
@@ -539,7 +538,6 @@
       <div id="photoGrid" class="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1.5 px-1"></div>
     </div>
   </section>
-
 
   <!-- RSVP 資料查詢：姓名或電話完整比對 -->
   <section id="rsvpLookup" class="max-w-xl mx-auto px-6 pt-16 scroll-mt-24">
@@ -840,6 +838,29 @@
     });
 
     // ----------------------------------------------------
+    // 照片牆檔名自然排序輔助函式
+    // ----------------------------------------------------
+    const galleryNameCollator = new Intl.Collator("zh-Hant", {
+      numeric: true,
+      sensitivity: "base"
+    });
+
+    function getGalleryFileName(item) {
+      if (!item || typeof item !== "object") return "";
+      return String(item.name ?? item.fileName ?? item.title ?? item.id ?? "").trim();
+    }
+
+    function sortGalleryImagesByName(images) {
+      return [...images].sort((a, b) => {
+        const nameA = getGalleryFileName(a);
+        const nameB = getGalleryFileName(b);
+        const byName = galleryNameCollator.compare(nameA, nameB);
+        if (byName !== 0) return byName;
+        return String(a?.id ?? "").localeCompare(String(b?.id ?? ""));
+      });
+    }
+
+    // ----------------------------------------------------
     // 分流讀取：首頁大圖 vs 照片牆
     // ----------------------------------------------------
     let albumImages = [];
@@ -872,9 +893,9 @@
             }
           }
 
-          // 3. 設定照片牆相簿 (照片牆資料夾的所有照片)
+          // 3. 設定照片牆相簿 (照片牆資料夾的所有照片，依檔案名稱自然排序)
           if (res.galleryImages && res.galleryImages.length > 0) {
-            albumImages = res.galleryImages;
+            albumImages = sortGalleryImagesByName(res.galleryImages);
             document.getElementById("gallerySection").classList.remove("hidden");
             renderPhotoWall(albumImages);
             showPhoto(0);
@@ -1630,3 +1651,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
