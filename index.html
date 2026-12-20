@@ -161,19 +161,42 @@
       color: #f1e3d8;
       font-weight: 500;
     }
-    #top > a[href="#rsvp"] {
-      border: 1px solid rgba(255,255,255,.7);
-      border-radius: 999px;
-      padding: .9rem 2.25rem;
-      background: rgba(250,248,242,.96);
-      color: var(--wedding-ink);
-      font-size: .72rem;
-      letter-spacing: .18em;
-      box-shadow: 0 8px 28px rgba(0,0,0,.16);
+
+    /* 往下滑動提示圖示 */
+    @keyframes scrollCueFloat {
+      0%, 100% { transform: translateY(0); opacity: .78; }
+      50% { transform: translateY(6px); opacity: 1; }
     }
-    #top > a[href="#rsvp"]:hover {
-      background: white;
-      transform: translateY(-2px);
+    .scroll-cue {
+      margin-top: 1.75rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .45rem;
+      color: rgba(255,255,255,.86);
+      text-decoration: none;
+      transition: color .25s ease, transform .25s ease;
+    }
+    .scroll-cue:hover {
+      color: #fff;
+      transform: translateY(1px);
+    }
+    .scroll-cue-label {
+      font-size: .68rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+    }
+    .scroll-cue-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.45);
+      background: rgba(34,33,30,.26);
+      backdrop-filter: blur(10px);
+      animation: scrollCueFloat 2.2s ease-in-out infinite;
     }
 
     /* 版面節奏與章節標題 */
@@ -318,7 +341,7 @@
       #top::after { inset: .65rem; }
       #top h1 { letter-spacing: .08em; }
       #countdown { margin-top: clamp(3.5rem, 12vh, 6.5rem); padding: 1rem .9rem; }
-      #top > a[href="#rsvp"] { margin-top: 1.35rem; }
+      .scroll-cue { margin-top: 1.5rem; }
       section.max-w-4xl .grid > div:hover { transform: none; }
       #rsvpLookup { padding-top: 3rem; }
     }
@@ -412,13 +435,19 @@
       <div class="text-center"><span id="seconds" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Secs</div>
     </div>
 
-    <a href="#rsvp" class="mt-6 px-9 py-3.5 bg-white/95 text-stone-900 rounded-full text-xs sm:text-sm font-medium tracking-[0.2em] uppercase hover:bg-white transition-all shadow-xl hover:scale-105 active:scale-95">
-      出席回函 RSVP
+    <!-- 往下滑動提示圖示 -->
+    <a href="#details" aria-label="向下滑動查看婚禮資訊" class="scroll-cue focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full px-3 py-1">
+      <span class="scroll-cue-label">Scroll</span>
+      <span class="scroll-cue-icon" aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </span>
     </a>
   </header>
 
   <!-- 2. 活動時間與地點資訊 -->
-  <section class="max-w-4xl mx-auto py-24 px-6 text-center scroll-mt-24">
+  <section id="details" class="max-w-4xl mx-auto py-24 px-6 text-center scroll-mt-24">
     <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">The Celebration</span>
     <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 mb-12 text-stone-800">Wedding Details</h2>
 
@@ -1651,4 +1680,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
