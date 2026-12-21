@@ -8,19 +8,64 @@
   <!-- Tailwind CSS 樣式庫 -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- 典雅襯線字體 -->
+  <!-- 典雅襯線與現代字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
-    body { font-family: 'Noto Sans TC', sans-serif; }
-    .font-serif-title { font-family: 'Cormorant Garamond', 'Noto Serif TC', serif; }
-    html { scroll-behavior: smooth; }
-    /* 隱藏縮圖橫向捲軸，讓外觀更乾淨 */
+    /* 核心色彩與設計規範：極致法式高雅・細膩紙感・香檳金點綴 */
+    :root {
+      --wedding-ink: #2b2723;
+      --wedding-ink-light: #433e38;
+      --wedding-muted: #827c73;
+      --wedding-paper: #faf8f5;
+      --wedding-cream: #fdfbf7;
+      --wedding-card-bg: rgba(255, 253, 249, 0.88);
+      --wedding-gold: #bfa181;
+      --wedding-gold-light: #ebdccb;
+      --wedding-gold-glow: rgba(191, 161, 129, 0.22);
+      --wedding-sage: #7a8274;
+      --wedding-sage-deep: #4c5547;
+      --wedding-border: rgba(148, 137, 122, 0.16);
+      --wedding-border-focus: rgba(191, 161, 129, 0.55);
+      --wedding-shadow-subtle: 0 4px 20px -2px rgba(54, 46, 38, 0.04);
+      --wedding-shadow-card: 0 16px 44px -8px rgba(43, 39, 35, 0.07);
+      --wedding-shadow-hover: 0 24px 56px -10px rgba(43, 39, 35, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+    
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--wedding-ink);
+      background-color: var(--wedding-paper);
+      background-image: 
+        radial-gradient(circle at 10% 12%, rgba(224, 214, 198, 0.22), transparent 30rem),
+        radial-gradient(circle at 90% 45%, rgba(201, 208, 196, 0.18), transparent 35rem),
+        radial-gradient(circle at 30% 85%, rgba(235, 220, 203, 0.2), transparent 32rem);
+      letter-spacing: 0.02em;
+    }
+
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    }
+
+    ::selection {
+      background: #ebdccb;
+      color: #2b2723;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    /* 只能降低一般使用者直接拖曳／長按另存圖片的便利性，不能防止截圖或開發者工具下載。 */
+
     .image-protection,
     .image-protection img,
     img.image-protection {
@@ -30,416 +75,353 @@
       user-select: none;
     }
 
-    /* v29 視覺更新：編輯刊物感 × 現代花園婚禮 */
-    :root {
-      --wedding-ink: #3d3932;
-      --wedding-muted: #777367;
-      --wedding-paper: #f8f6f0;
-      --wedding-cream: #fffdf8;
-      --wedding-sage: #7c8572;
-      --wedding-sage-deep: #586452;
-      --wedding-blush: #bd9387;
-      --wedding-line: rgba(87, 82, 70, .14);
-      --wedding-shadow: 0 18px 50px rgba(62, 55, 42, .08);
-    }
-
-    html { scroll-padding-top: 5rem; }
-    body {
-      font-family: 'Noto Sans TC', sans-serif;
-      color: var(--wedding-ink);
-      background:
-        radial-gradient(ellipse at 5% 16%, rgba(205, 190, 158, .10), transparent 26rem),
-        linear-gradient(180deg, #faf8f3 0%, var(--wedding-paper) 46%, #fbfaf6 100%);
-      letter-spacing: .015em;
-    }
-    .font-serif-title {
-      font-family: 'Cormorant Garamond', 'Noto Serif TC', serif;
-      letter-spacing: .08em;
-    }
-    ::selection { background: #e9ddd3; color: var(--wedding-ink); }
-
-    /* 輕量玻璃質感導覽列 */
+    /* 浮動導覽列 */
     nav[aria-label="頁面快速導覽"] {
-      top: 1rem;
-      left: 1rem;
-      padding: .35rem;
-      gap: .2rem;
-      border: 1px solid rgba(255,255,255,.62);
-      border-radius: 999px;
-      background: rgba(250, 248, 242, .84);
+      top: 1.25rem;
+      left: 1.25rem;
+      padding: 0.35rem 0.5rem;
+      gap: 0.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 9999px;
+      background: rgba(252, 250, 246, 0.78);
       color: var(--wedding-ink);
-      box-shadow: 0 8px 30px rgba(44, 39, 31, .10);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 10px 32px rgba(43, 39, 35, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
     nav[aria-label="頁面快速導覽"] a {
-      min-height: 2.55rem;
-      border-radius: 999px;
+      height: 2.35rem;
+      border-radius: 9999px;
       color: var(--wedding-ink);
-      transition: background .25s ease, color .25s ease, transform .25s ease;
+      font-weight: 400;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     nav[aria-label="頁面快速導覽"] a:hover {
-      background: rgba(124,133,114,.13);
+      background: rgba(191, 161, 129, 0.15);
       color: var(--wedding-sage-deep);
       transform: translateY(-1px);
     }
 
-    /* 首屏：照片主導、文字留白、暖色薄霧 */
+    /* 首頁視覺層 (Hero) */
     #top {
       isolation: isolate;
       overflow: hidden;
-      min-height: min(900px, 100svh);
-      padding-top: 7rem;
-      padding-bottom: 3rem;
-      background: #34332f;
+      min-height: 100svh;
+      background-color: #1f1d1a;
     }
     #heroBg {
-      background-position: center 42%;
-      transform: scale(1.015);
+      background-position: center 38%;
+      transform: scale(1.02);
+      transition: transform 3s ease-out, filter 1.5s ease-out;
     }
     #heroBg > div {
-      background:
-        linear-gradient(180deg, rgba(26,25,23,.30) 0%, rgba(28,27,24,.12) 36%, rgba(31,29,26,.63) 100%);
-      backdrop-filter: saturate(.83);
+      background: 
+        radial-gradient(circle at center, rgba(18, 17, 15, 0.18) 0%, rgba(18, 17, 15, 0.65) 100%),
+        linear-gradient(180deg, rgba(20, 19, 17, 0.35) 0%, rgba(20, 19, 17, 0.15) 45%, rgba(20, 19, 17, 0.75) 100%);
     }
-    #top::after {
+    #top .hero-frame {
+      position: absolute;
+      inset: 1.5rem;
+      border: 1px solid rgba(245, 237, 227, 0.28);
+      pointer-events: none;
+      z-index: 10;
+    }
+    #top .hero-frame::after {
       content: "";
       position: absolute;
-      inset: 1.25rem;
-      z-index: -1;
-      border: 1px solid rgba(255,255,255,.28);
-      pointer-events: none;
+      inset: 4px;
+      border: 1px solid rgba(245, 237, 227, 0.12);
     }
-    #top > p:first-of-type {
-      margin-bottom: 1.15rem;
-      color: rgba(255,255,255,.88);
-      font-size: .7rem;
-      letter-spacing: .34em;
-      text-transform: uppercase;
-    }
-    #top h1 {
-      margin-bottom: .35rem;
-      font-family: 'Noto Serif TC', serif;
-      font-weight: 400;
-      font-size: clamp(2.8rem, 7.5vw, 5.7rem);
-      line-height: 1.2;
-      letter-spacing: .13em;
-      text-shadow: 0 3px 24px rgba(0,0,0,.17);
-    }
-    #top h1 span {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: .62em;
-      font-style: italic;
-      font-weight: 400;
-      color: #e7d4c9;
-      letter-spacing: .04em;
-    }
-    #top > p:nth-of-type(2) {
-      margin-bottom: 2rem;
-      color: rgba(255,255,255,.76);
-      letter-spacing: .32em;
-    }
-    #top > div:not(#heroBg) {
-      border-color: rgba(255,255,255,.46);
-      font-family: 'Noto Serif TC', serif;
-      letter-spacing: .18em;
-    }
-    #top > p:nth-of-type(3) {
-      color: rgba(255,255,255,.88);
-      letter-spacing: .22em;
-    }
+
+    /* 倒數計時容器 */
     #countdown {
-      margin-top: clamp(3.5rem, 13vh, 8rem);
-      gap: clamp(.7rem, 2.5vw, 1.5rem);
-      border: 1px solid rgba(255,255,255,.23);
-      border-radius: 1rem;
-      background: rgba(34,33,30,.26);
-      box-shadow: 0 12px 34px rgba(0,0,0,.11);
-      backdrop-filter: blur(12px);
-    }
-    #countdown span[id] {
-      color: #f1e3d8;
-      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(28, 25, 22, 0.38);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
-    /* 往下滑動提示圖示 */
-    @keyframes scrollCueFloat {
-      0%, 100% { transform: translateY(0); opacity: .78; }
-      50% { transform: translateY(6px); opacity: 1; }
-    }
-    .scroll-cue {
-      margin-top: 1.75rem;
+    /* 高級章節小標籤 */
+    .section-eyebrow {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
-      gap: .45rem;
-      color: rgba(255,255,255,.86);
-      text-decoration: none;
-      transition: color .25s ease, transform .25s ease;
-    }
-    .scroll-cue:hover {
-      color: #fff;
-      transform: translateY(1px);
-    }
-    .scroll-cue-label {
-      font-size: .68rem;
-      letter-spacing: .26em;
+      gap: 0.6rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
+      letter-spacing: 0.32em;
+      color: var(--wedding-gold);
+      font-family: 'Cinzel', serif;
     }
-    .scroll-cue-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.35rem;
-      height: 2.35rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.45);
-      background: rgba(34,33,30,.26);
-      backdrop-filter: blur(10px);
-      animation: scrollCueFloat 2.2s ease-in-out infinite;
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: "";
+      display: inline-block;
+      width: 1.75rem;
+      height: 1px;
+      background-color: var(--wedding-gold-light);
     }
 
-    /* 版面節奏與章節標題 */
-    section:not(#gallerySection) h2 {
-      color: var(--wedding-ink);
-      font-weight: 500;
-      letter-spacing: .06em;
+    /* 典雅卡片樣式 */
+    .luxury-card {
+      background: var(--wedding-card-bg);
+      border: 1px solid var(--wedding-border);
+      box-shadow: var(--wedding-shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    section:not(#gallerySection) > div:first-child > span,
-    #gallerySection > div:first-child > span {
-      color: var(--wedding-sage);
-      letter-spacing: .28em;
+    .luxury-card:hover {
+      box-shadow: var(--wedding-shadow-hover);
     }
-    section.max-w-4xl {
-      position: relative;
-      padding-top: clamp(4.5rem, 9vw, 7.5rem);
-      padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
-    }
-    section.max-w-4xl > div:first-child { margin-bottom: 3.5rem; }
-    section.max-w-4xl .grid > div {
-      border: 1px solid rgba(108,101,83,.10);
-      border-radius: 1.25rem;
-      background: rgba(255,253,248,.88);
-      box-shadow: var(--wedding-shadow);
-      transition: transform .3s ease, box-shadow .3s ease;
-    }
-    section.max-w-4xl .grid > div:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 22px 56px rgba(62,55,42,.12);
-    }
-    section.max-w-4xl .grid > div > div:first-child {
-      background: #f0eee6;
-      color: var(--wedding-sage-deep);
-    }
-    #hotelMapImageLink { border-color: rgba(108,101,83,.16); }
-    #hotelMapImage { transition: transform .6s ease; }
-    #hotelMapImageLink:hover #hotelMapImage { transform: scale(1.015); }
+
+    /* 下拉展開樣式美化 */
     details {
-      border-color: rgba(108,101,83,.15) !important;
-      background: rgba(248,246,240,.62);
+      border-color: var(--wedding-border) !important;
+      background: rgba(250, 248, 243, 0.7);
+      transition: all 0.25s ease;
     }
-    details summary { color: var(--wedding-sage-deep) !important; }
-    a { text-underline-offset: .22em; }
+    details[open] {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(191, 161, 129, 0.4) !important;
+    }
+    details summary {
+      color: var(--wedding-sage-deep) !important;
+      outline: none;
+    }
 
-    /* 相片牆以暖灰綠做襯底，突顯照片 */
-    #gallerySection {
-      position: relative;
-      overflow: hidden;
-      padding-top: clamp(4rem, 8vw, 6rem);
-      padding-bottom: clamp(4rem, 8vw, 6rem);
-      border-color: rgba(94,101,83,.14);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.72), transparent 34rem),
-        #f0efe8;
-    }
-    #gallerySection h2 { letter-spacing: .035em; }
-    #carouselContainer {
-      border: 7px solid rgba(255,253,248,.8);
-      box-shadow: 0 22px 58px rgba(48,45,37,.16);
-    }
-    #photoGrid button { box-shadow: 0 3px 10px rgba(48,45,37,.09); }
-
-    /* 查詢與回函：柔和紙感卡片、清楚的互動狀態 */
-    #rsvpLookup { padding-top: 4.5rem; }
-    #rsvpLookup > div,
-    #rsvpForm,
-    #expiredCard {
-      border: 1px solid rgba(108,101,83,.13);
-      border-radius: 1.35rem;
-      background: rgba(255,253,248,.94);
-      box-shadow: var(--wedding-shadow);
-    }
-    #rsvpLookup > div { padding: clamp(1.5rem, 5vw, 2.4rem); }
-    #rsvp {
-      padding-top: clamp(4.5rem, 9vw, 7.5rem);
-      padding-bottom: clamp(5rem, 10vw, 8rem);
-    }
-    #rsvp > div:first-child { margin-bottom: 2.75rem; }
-    #rsvpForm {
-      border-radius: 1.4rem;
-      padding: clamp(1.35rem, 5vw, 2.5rem);
-      box-shadow: 0 20px 60px rgba(62,55,42,.09);
-    }
-    #rsvpForm label { color: #5e5b52; }
+    /* 表單元件精緻化 */
     #rsvpForm input:not([type="radio"]):not([type="checkbox"]),
     #rsvpForm textarea,
     #rsvpLookupQuery {
-      border-color: rgba(108,101,83,.18);
-      border-radius: .8rem;
-      background-color: #faf9f5;
+      border: 1px solid var(--wedding-border);
+      border-radius: 0.85rem;
+      background-color: #faf8f5;
       color: var(--wedding-ink);
-      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+      transition: all 0.25s ease;
     }
     #rsvpForm input:focus,
     #rsvpForm textarea:focus,
     #rsvpLookupQuery:focus {
-      border-color: var(--wedding-sage);
-      box-shadow: 0 0 0 3px rgba(124,133,114,.13);
+      background-color: #ffffff;
+      border-color: var(--wedding-gold);
+      box-shadow: 0 0 0 4px var(--wedding-gold-glow);
     }
-    #rsvpForm input[type="radio"],
-    #rsvpForm input[type="checkbox"] { accent-color: var(--wedding-sage-deep); }
     #rsvpForm label:has(input:checked) {
-      border-color: rgba(88,100,82,.45);
-      background-color: rgba(124,133,114,.075);
+      border-color: var(--wedding-gold);
+      background: rgba(247, 242, 235, 0.8);
+      box-shadow: 0 2px 10px rgba(191, 161, 129, 0.12);
     }
-    #submitBtn,
-    #rsvpLookupBtn {
-      border: 1px solid var(--wedding-ink);
-      border-radius: 999px;
-      background: var(--wedding-ink);
-      letter-spacing: .18em;
-      transition: background .22s ease, transform .22s ease, box-shadow .22s ease;
-    }
-    #submitBtn:hover:not(:disabled),
-    #rsvpLookupBtn:hover:not(:disabled) {
-      background: var(--wedding-sage-deep);
-      box-shadow: 0 8px 20px rgba(61,68,54,.16);
-      transform: translateY(-1px);
-    }
-    #submitBtn:disabled,
-    #rsvpLookupBtn:disabled { cursor: wait; }
 
-    footer {
-      background: rgba(244,242,235,.72);
-      border-color: rgba(108,101,83,.13);
+    /* 高級典雅主按鈕 */
+    .btn-luxury-primary {
+      background: linear-gradient(135deg, #36322b 0%, #221f1a 100%);
+      color: #faf6f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 22px rgba(34, 31, 26, 0.2);
+      letter-spacing: 0.2em;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    footer .font-serif-title { color: var(--wedding-sage-deep); }
-    aside[aria-label="聯絡新人"] > a {
-      box-shadow: 0 8px 24px rgba(20,100,50,.25);
+    .btn-luxury-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #4c5547 0%, #3a4136 100%);
+      box-shadow: 0 12px 28px rgba(76, 85, 71, 0.25);
+      transform: translateY(-1.5px);
+    }
+    .btn-luxury-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    /* 往下滑動提示動畫 */
+    @keyframes scrollCuePulse {
+      0%, 100% { transform: translateY(0); opacity: 0.8; }
+      50% { transform: translateY(7px); opacity: 1; }
+    }
+    .scroll-cue-icon {
+      animation: scrollCuePulse 2.4s ease-in-out infinite;
+    }
+
+    /* ====================================================
+       法式奢華極致全螢幕 Loading 樣式
+       ==================================================== */
+    #pageLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #faf8f5;
+      background-image: 
+        radial-gradient(circle at 50% 40%, rgba(235, 220, 203, 0.35), transparent 38rem),
+        radial-gradient(circle at 15% 15%, rgba(224, 214, 198, 0.2), transparent 25rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #pageLoader.loader-fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-frame {
+      position: absolute;
+      inset: 1.25rem;
+      border: 1px solid rgba(191, 161, 129, 0.3);
+      pointer-events: none;
+    }
+    .loader-frame::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(191, 161, 129, 0.15);
+    }
+    @keyframes monogramGlow {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.02); opacity: 1; filter: drop-shadow(0 0 14px rgba(191, 161, 129, 0.28)); }
+    }
+    .loader-monogram {
+      animation: monogramGlow 3.2s ease-in-out infinite;
     }
 
     @media (max-width: 640px) {
       nav[aria-label="頁面快速導覽"] {
-        top: .65rem;
+        top: 0.75rem;
         left: 50%;
         transform: translateX(-50%);
-        max-width: calc(100vw - 1rem);
-        gap: 0;
+        max-width: calc(100vw - 1.5rem);
       }
-      nav[aria-label="頁面快速導覽"] a { padding-left: .55rem; padding-right: .55rem; }
-      #top { min-height: max(760px, 100svh); padding-top: 6.5rem; }
-      #top::after { inset: .65rem; }
-      #top h1 { letter-spacing: .08em; }
-      #countdown { margin-top: clamp(3.5rem, 12vh, 6.5rem); padding: 1rem .9rem; }
-      .scroll-cue { margin-top: 1.5rem; }
-      section.max-w-4xl .grid > div:hover { transform: none; }
-      #rsvpLookup { padding-top: 3rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
+      #top .hero-frame { inset: 0.75rem; }
+      .loader-frame { inset: 0.75rem; }
     }
   </style>
 </head>
-<body class="bg-[#faf8f5] text-stone-800 antialiased selection:bg-rose-100 selection:text-stone-900 pb-16">
+<body class="antialiased pb-16 overflow-hidden" id="pageBody">
+
+  <!-- ====================================================
+       典雅質感全螢幕載入畫面 (0% ~ 100% 動態進度條)
+       ==================================================== -->
+  <div id="pageLoader" aria-live="polite" aria-label="網頁載入中">
+    <div class="loader-frame"></div>
+    <div class="flex flex-col items-center justify-center text-center px-6 max-w-sm w-full">
+      <!-- 經典專屬 Monogram 徽章 -->
+      <div class="loader-monogram mb-5 flex items-center justify-center w-16 h-16 rounded-full border border-[#bfa181]/40 bg-[#fdfbf7] shadow-sm text-[#2b2723]">
+        <span class="font-serif-title text-2xl tracking-wider font-light italic">R<span class="text-sm font-light mx-0.5 text-[#bfa181]">&</span>S</span>
+      </div>
+
+      <!-- 婚禮邀請副標 -->
+      <p class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.38em] uppercase text-[#827c73] mb-2 font-light">
+        Wedding Invitation
+      </p>
+
+      <!-- 新人姓名 -->
+      <h2 class="text-xl sm:text-2xl font-serif-title text-stone-800 tracking-[0.2em] font-normal mb-8">
+        榮欽 <span class="font-serif-title text-lg italic text-[#bfa181] mx-1">&</span> 雅琦
+      </h2>
+
+      <!-- 動態進度條軌道與進度 -->
+      <div class="w-48 sm:w-56 h-[2px] bg-stone-200/80 rounded-full overflow-hidden relative mb-3">
+        <div id="loaderProgressBar" class="absolute top-0 left-0 bottom-0 bg-gradient-to-r from-[#ebdccb] via-[#bfa181] to-[#4c5547] rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+      </div>
+
+      <!-- 百分比數值與狀態標籤 -->
+      <div class="flex items-center justify-between w-48 sm:w-56 text-[11px] text-stone-400 font-serif-title tracking-widest">
+        <span class="font-cinzel text-[9px] uppercase tracking-[0.2em]">Loading</span>
+        <span id="loaderProgressText" class="font-cinzel text-xs text-stone-600 font-medium">0%</span>
+      </div>
+    </div>
+  </div>
 
   <!-- 左上角快速導覽 -->
   <nav aria-label="頁面快速導覽"
-    class="fixed top-3 left-3 z-50 flex items-center gap-1 rounded-2xl border border-white/15 bg-stone-900/75 p-1.5 text-white shadow-lg backdrop-blur-md">
+    class="fixed z-50 flex items-center">
     <a href="#top" aria-label="首頁，回到最上方" title="首頁"
-      class="flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs hover:bg-white/15 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-      <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      class="flex items-center gap-1.5 px-3 text-xs hover:bg-stone-200/50 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-stone-800">
+      <svg aria-hidden="true" class="h-4 w-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="m3 10 9-7 9 7"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path>
       </svg>
-      <span class="hidden sm:inline">首頁</span>
+      <span class="hidden sm:inline font-light tracking-widest">首頁</span>
     </a>
     <a href="#map" aria-label="交通與地圖資訊" title="交通"
-      class="flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs hover:bg-white/15 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-      <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      class="flex items-center gap-1.5 px-3 text-xs hover:bg-stone-200/50 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-stone-800">
+      <svg aria-hidden="true" class="h-4 w-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 16V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9"></path>
         <path d="M5 11h14M7 16h.01M17 16h.01M5 16l-1 3h3M19 16l1 3h-3"></path>
       </svg>
-      <span class="hidden sm:inline">交通</span>
+      <span class="hidden sm:inline font-light tracking-widest">交通</span>
     </a>
     <a href="#gallerySection" aria-label="照片牆" title="照片"
-      class="flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs hover:bg-white/15 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-      <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      class="flex items-center gap-1.5 px-3 text-xs hover:bg-stone-200/50 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-stone-800">
+      <svg aria-hidden="true" class="h-4 w-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="8.5" cy="9" r="1.5"></circle><path d="m21 15-5-5L5 20"></path>
       </svg>
-      <span class="hidden sm:inline">照片</span>
+      <span class="hidden sm:inline font-light tracking-widest">照片</span>
     </a>
     <a href="#rsvp" aria-label="報名回函" title="報名"
-      class="flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs hover:bg-white/15 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-      <span aria-hidden="true" class="text-lg leading-none">📝</span>
-      <span class="hidden sm:inline">報名</span>
+      class="flex items-center gap-1.5 px-3 text-xs hover:bg-stone-200/50 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-stone-800">
+      <span aria-hidden="true" class="text-sm leading-none opacity-80">📝</span>
+      <span class="hidden sm:inline font-light tracking-widest">報名</span>
     </a>
     <a href="#rsvpLookup" aria-label="查詢回函" title="查詢"
-      class="flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-xs hover:bg-white/15 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-      <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      class="flex items-center gap-1.5 px-3 text-xs hover:bg-stone-200/50 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-stone-800">
+      <svg aria-hidden="true" class="h-4 w-4 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path>
       </svg>
-      <span class="hidden sm:inline">查詢</span>
+      <span class="hidden sm:inline font-light tracking-widest">查詢</span>
     </a>
   </nav>
 
   <!-- 1. 首頁主視覺橫幅 (Hero Section) -->
-  <header id="top" class="relative min-h-screen flex flex-col justify-center items-center text-center text-white px-4 pt-16 pb-10">
-    <!-- 首頁主視覺僅使用 GAS 從指定首頁照片資料夾回傳的照片；尚未載入時顯示深色底 -->
-    <div id="heroBg" class="image-protection absolute inset-0 bg-cover bg-center -z-10 bg-stone-900 transition-all duration-1000 ease-out">
-      <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60 backdrop-blur-[0.5px]"></div>
+  <header id="top" class="relative min-h-screen flex flex-col justify-center items-center text-center text-white px-4 pt-20 pb-12">
+    <div class="hero-frame"></div>
+
+    <div id="heroBg" class="image-protection absolute inset-0 bg-cover bg-center -z-10 bg-stone-900">
+      <div class="absolute inset-0"></div>
     </div>
 
-    <p class="font-serif-title tracking-[0.3em] text-xs sm:text-sm uppercase text-stone-200 mb-3">
+    <p class="font-cinzel tracking-[0.35em] text-[11px] sm:text-xs uppercase text-stone-300/90 mb-4 font-light">
       Together with their families
     </p>
     
-    <!-- 新人姓名 -->
-    <h1 class="text-4xl sm:text-6xl md:text-7xl tracking-wider mb-2 font-semibold">
-      榮欽 <span class="font-serif-title text-3xl sm:text-5xl font-light text-rose-200/90 mx-1">&</span> 雅琦
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-serif-title tracking-[0.16em] mb-2 font-normal text-stone-100 drop-shadow-md">
+      榮欽 <span class="font-serif-title text-3xl sm:text-5xl font-light italic text-[#ebdccb] mx-2">&</span> 雅琦
     </h1>
-    <p class="font-serif-title tracking-[0.25em] text-xs sm:text-sm text-stone-300 uppercase mb-6">
+    <p class="font-cinzel tracking-[0.3em] text-xs sm:text-sm text-stone-300 uppercase mb-8 font-light">
       Ray & Stella
     </p>
     
-    <!-- 日期與星期六 -->
-    <div class="text-base sm:text-xl font-light tracking-[0.2em] border-t border-b border-white/60 py-2.5 px-8 mb-6">
+    <div class="text-xs sm:text-sm font-serif-title tracking-[0.25em] border-t border-b border-white/30 py-2.5 px-8 sm:px-12 mb-6 uppercase text-stone-200">
       2027 . 03 . 06 星期六
     </div>
     
-    <p class="text-sm sm:text-base tracking-widest text-stone-200 font-light">
+    <p class="text-xs sm:text-sm tracking-[0.22em] text-stone-300/95 font-light font-serif-title">
       台中福華飯店 17F
     </p>
 
-    <!-- 即時倒數計時器 -->
-    <div id="countdown" class="mt-48 sm:mt-64 flex gap-4 sm:gap-6 text-[10px] sm:text-xs tracking-widest uppercase bg-black/25 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/10 shadow-lg">
-      <div class="text-center"><span id="days" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Days</div>
-      <span class="text-2xl font-light opacity-60 self-center">:</span>
-      <div class="text-center"><span id="hours" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Hours</div>
-      <span class="text-2xl font-light opacity-60 self-center">:</span>
-      <div class="text-center"><span id="minutes" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Mins</div>
-      <span class="text-2xl font-light opacity-60 self-center">:</span>
-      <div class="text-center"><span id="seconds" class="text-2xl sm:text-3xl font-bold font-serif-title block">--</span>Secs</div>
+    <div id="countdown" class="mt-28 sm:mt-40 flex items-center gap-3 sm:gap-6 text-[10px] sm:text-xs tracking-[0.25em] uppercase px-6 sm:px-8 py-4 sm:py-5 rounded-2xl">
+      <div class="text-center min-w-[3.2rem]">
+        <span id="days" class="text-2xl sm:text-4xl font-light font-serif-title block text-[#f4ece4] leading-none mb-1">--</span>
+        <span class="text-[9px] text-stone-300/80 font-cinzel">Days</span>
+      </div>
+      <span class="text-xl sm:text-2xl font-extralight text-white/30 self-center -mt-2">:</span>
+      <div class="text-center min-w-[3.2rem]">
+        <span id="hours" class="text-2xl sm:text-4xl font-light font-serif-title block text-[#f4ece4] leading-none mb-1">--</span>
+        <span class="text-[9px] text-stone-300/80 font-cinzel">Hours</span>
+      </div>
+      <span class="text-xl sm:text-2xl font-extralight text-white/30 self-center -mt-2">:</span>
+      <div class="text-center min-w-[3.2rem]">
+        <span id="minutes" class="text-2xl sm:text-4xl font-light font-serif-title block text-[#f4ece4] leading-none mb-1">--</span>
+        <span class="text-[9px] text-stone-300/80 font-cinzel">Mins</span>
+      </div>
+      <span class="text-xl sm:text-2xl font-extralight text-white/30 self-center -mt-2">:</span>
+      <div class="text-center min-w-[3.2rem]">
+        <span id="seconds" class="text-2xl sm:text-4xl font-light font-serif-title block text-[#f4ece4] leading-none mb-1">--</span>
+        <span class="text-[9px] text-stone-300/80 font-cinzel">Secs</span>
+      </div>
     </div>
 
-    <!-- 往下滑動提示圖示 -->
-    <a href="#details" aria-label="向下滑動查看婚禮資訊" class="scroll-cue focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full px-3 py-1">
-      <span class="scroll-cue-label">Scroll</span>
-      <span class="scroll-cue-icon" aria-hidden="true">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <a href="#details" aria-label="向下滑動查看婚禮資訊" class="mt-8 flex flex-col items-center gap-2 text-stone-300/80 hover:text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full p-2">
+      <span class="text-[10px] tracking-[0.3em] font-cinzel uppercase">Scroll</span>
+      <span class="scroll-cue-icon w-8 h-8 rounded-full border border-white/30 flex items-center justify-center backdrop-blur-md bg-white/5" aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="m6 9 6 6 6-6"></path>
         </svg>
       </span>
@@ -447,82 +429,95 @@
   </header>
 
   <!-- 2. 活動時間與地點資訊 -->
-  <section id="details" class="max-w-4xl mx-auto py-24 px-6 text-center scroll-mt-24">
-    <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">The Celebration</span>
-    <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 mb-12 text-stone-800">Wedding Details</h2>
+  <section id="details" class="max-w-4xl mx-auto py-24 sm:py-32 px-6 text-center scroll-mt-24">
+    <div class="mb-14">
+      <span class="section-eyebrow">The Celebration</span>
+      <h2 class="text-2xl sm:text-3xl font-serif-title mt-3 tracking-widest text-stone-800 font-normal">Wedding Details</h2>
+      <div class="w-8 h-[1px] bg-[#c8b6a2] mx-auto mt-3"></div>
+    </div>
 
     <div class="grid md:grid-cols-2 gap-8 text-stone-600">
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200/60 flex flex-col justify-center">
-        <div class="w-10 h-10 mx-auto mb-4 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">📅</div>
-        <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">Date & Time</h3>
-        <p class="text-stone-700 font-medium text-base">2027 年 03 月 06 日 (星期六)</p>
-        <p class="text-sm mt-2 text-stone-500">11:30 賓客入席 ｜ 12:00 準時開席</p>
-        <div class="mt-4">
+      <div class="luxury-card p-8 sm:p-10 rounded-2xl flex flex-col justify-between text-center">
+        <div>
+          <div class="w-11 h-11 mx-auto mb-5 rounded-full bg-[#f4efe8] flex items-center justify-center text-stone-600 border border-[#e8ded3]">
+            📅
+          </div>
+          <h3 class="font-normal text-xl text-stone-800 mb-2 font-serif-title tracking-wider">Date & Time</h3>
+          <p class="text-stone-800 font-medium text-base font-serif-title tracking-wide">2027 年 03 月 06 日 (星期六)</p>
+          <p class="text-xs sm:text-sm mt-2 text-stone-500 font-light tracking-wider">11:30 賓客入席 ｜ 12:00 準時開席</p>
+        </div>
+        <div class="mt-8 pt-6 border-t border-stone-200/50">
           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E6%A6%AE%E6%AC%BD%E8%88%87%E9%9B%85%E7%90%A6%E5%A9%9A%E5%AE%B4&dates=20270306T033000Z%2F20270306T063000Z&details=11%3A30+%E8%B3%93%E5%AE%A2%E5%85%A5%E5%B8%AD%EF%BC%8C12%3A00+%E6%BA%96%E6%99%82%E9%96%8B%E5%B8%AD%E3%80%82%E5%A9%9A%E5%AE%B4%E5%9C%B0%E9%BB%9E%EF%BC%9A%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%E3%80%82%E5%8F%AF%E4%BD%BF%E7%94%A8%E5%9C%B0%E5%9C%96%E8%A6%8F%E5%8A%83%E5%89%8D%E5%BE%80%E8%B7%AF%E7%B7%9A%E3%80%82&location=%E5%8F%B0%E4%B8%AD%E7%A6%8F%E8%8F%AF%E5%A4%A7%E9%A3%AF%E5%BA%97+17F%2C+407+%E8%87%BA%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E7%A6%8F%E5%AE%89%E9%87%8C%E5%AE%89%E5%92%8C%E8%B7%AF+129+%E8%99%9F&ctz=Asia%2FTaipei"
              target="_blank"
              rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 border border-stone-300 rounded-full px-4 py-1.5 hover:border-stone-500 transition">
+             class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 hover:text-stone-900 border border-stone-300 rounded-full px-5 py-2 hover:border-stone-500 hover:bg-stone-50 transition shadow-sm">
             加入我的行事曆 ↗
           </a>
         </div>
       </div>
 
-      <div id="map" class="bg-white p-8 rounded-2xl shadow-sm border border-stone-200/60 flex flex-col justify-center scroll-mt-24">
-        <div class="w-10 h-10 mx-auto mb-4 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">📍</div>
-        <h3 class="font-semibold text-lg text-stone-800 mb-2 font-serif-title">交通與地圖資訊</h3>
-        <p class="text-stone-700 font-medium text-base">台中福華大飯店 17F</p>
-        <p class="text-sm mt-1 text-stone-500">407 臺中市西屯區福安里安和路 129 號</p>
-        <a id="hotelMapImageLink" href="./howard-hotel-map.jpg"
-           aria-haspopup="dialog"
-           aria-controls="imageLightbox"
-           aria-label="放大查看台中福華大飯店周邊地圖"
-           title="點擊放大查看飯店周邊地圖"
-           class="image-protection mt-4 block cursor-zoom-in overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
-          <img id="hotelMapImage" draggable="false"
-            src="./howard-hotel-map.jpg"
-            alt="台中福華大飯店周邊交通地圖"
-            loading="eager"
-            decoding="async"
-            class="image-protection block h-auto w-full object-contain">
-        </a>
-        <p class="mt-1 text-center text-[11px] text-stone-400">飯店周邊地圖，點擊可開啟大圖</p>
-        <details class="mt-4 rounded-xl border border-stone-200 p-3 text-left">
-          <summary class="cursor-pointer text-xs font-semibold text-stone-700">大眾運輸資訊</summary>
-          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-stone-600">
-            <li><span class="font-semibold text-stone-700">國道客運：</span>跨縣市前來可考慮搭乘統聯客運至「中港轉運站」，下車後步行約 8 分鐘即可抵達飯店。</li>
-            <li><span class="font-semibold text-stone-700">高鐵：</span>高鐵台中站 6 號出口搭乘 161 高鐵快捷公車，於「福安站」下車，步行約 5 分鐘。</li>
-            <li><span class="font-semibold text-stone-700">台鐵／捷運／市區公車：</span>從台中火車站或捷運市政府站轉乘台灣大道路廊公車 300–309，於「福安站」下車，步行約 3 分鐘；搭乘 300–309 路公車亦可於福安站下車。</li>
-          </ul>
-        </details>
-
-        <details class="mt-3 rounded-xl border border-stone-200 p-3 text-left">
-          <summary class="cursor-pointer text-xs font-semibold text-stone-700">自行開車與停車資訊</summary>
-          <div class="mt-3 space-y-3 text-xs leading-relaxed text-stone-600">
-            <p><span class="font-semibold text-stone-700">國道一號：</span>由台中交流道往沙鹿方向下，沿台灣大道至安和路右轉，直行約 50 公尺。</p>
-            <p><span class="font-semibold text-stone-700">國道三號：</span>由龍井交流道往台中市方向下，遇西屯路左轉、至台灣大道右轉，再左轉安和路，直行約 50 公尺。</p>
-            <p>
-              <span class="font-semibold text-stone-700">停車：</span>
-              <a href="https://maps.app.goo.gl/iLbK4BT1nL8uL18K6"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 aria-label="在 Google 地圖查看福華平面停車場"
-                 class="inline-flex items-center gap-1.5 font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900 transition">
-                <svg aria-hidden="true" class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path>
-                  <path d="M9 3v15M15 6v15"></path>
-                </svg>
-                福華平面停車場
-              </a>
-              （免費）。
-            </p>
+      <div id="map" class="luxury-card p-8 sm:p-10 rounded-2xl flex flex-col justify-between scroll-mt-24 text-center">
+        <div>
+          <div class="w-11 h-11 mx-auto mb-5 rounded-full bg-[#f4efe8] flex items-center justify-center text-stone-600 border border-[#e8ded3]">
+            📍
           </div>
-        </details>
+          <h3 class="font-normal text-xl text-stone-800 mb-2 font-serif-title tracking-wider">交通與地圖資訊</h3>
+          <p class="text-stone-800 font-medium text-base font-serif-title tracking-wide">台中福華大飯店 17F</p>
+          <p class="text-xs sm:text-sm mt-1 text-stone-500 font-light">407 臺中市西屯區福安里安和路 129 號</p>
+          
+          <a id="hotelMapImageLink" href="./howard-hotel-map.jpg"
+             aria-haspopup="dialog"
+             aria-controls="imageLightbox"
+             aria-label="放大查看台中福華大飯店周邊地圖"
+             title="點擊放大查看飯店周邊地圖"
+             class="image-protection mt-5 block cursor-zoom-in overflow-hidden rounded-xl border border-stone-200/80 bg-stone-50 hover:shadow-md transition">
+            <img id="hotelMapImage" draggable="false"
+              src="./howard-hotel-map.jpg"
+              alt="台中福華大飯店周邊交通地圖"
+              loading="eager"
+              decoding="async"
+              class="image-protection block h-auto w-full object-contain hover:scale-[1.02] transition duration-500">
+          </a>
+          <p class="mt-2 text-center text-[11px] text-stone-400 font-light tracking-wider">飯店周邊地圖，點擊可開啟大圖</p>
+          
+          <details class="mt-4 rounded-xl border p-3.5 text-left">
+            <summary class="cursor-pointer text-xs font-medium tracking-wide">大眾運輸資訊</summary>
+            <ul class="mt-3 space-y-2 text-xs leading-relaxed text-stone-600 font-light">
+              <li><span class="font-medium text-stone-700">國道客運：</span>跨縣市前來可考慮搭乘統聯客運至「中港轉運站」，下車後步行約 8 分鐘即可抵達飯店。</li>
+              <li><span class="font-medium text-stone-700">高鐵：</span>高鐵台中站 6 號出口搭乘 161 高鐵快捷公車，於「福安站」下車，步行約 5 分鐘。</li>
+              <li><span class="font-medium text-stone-700">台鐵／捷運／市區公車：</span>從台中火車站或捷運市政府站轉乘台灣大道路廊公車 300–309，於「福安站」下車，步行約 3 分鐘；搭乘 300–309 路公車亦可於福安站下車。</li>
+            </ul>
+          </details>
 
-        <div class="mt-4">
+          <details class="mt-3 rounded-xl border p-3.5 text-left">
+            <summary class="cursor-pointer text-xs font-medium tracking-wide">自行開車與停車資訊</summary>
+            <div class="mt-3 space-y-2.5 text-xs leading-relaxed text-stone-600 font-light">
+              <p><span class="font-medium text-stone-700">國道一號：</span>由台中交流道往沙鹿方向下，沿台灣大道至安和路右轉，直行約 50 公尺。</p>
+              <p><span class="font-medium text-stone-700">國道三號：</span>由龍井交流道往台中市方向下，遇西屯路左轉、至台灣大道右轉，再左轉安和路，直行約 50 公尺。</p>
+              <p>
+                <span class="font-medium text-stone-700">停車：</span>
+                <a href="https://maps.app.goo.gl/iLbK4BT1nL8uL18K6"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="在 Google 地圖查看福華平面停車場"
+                   class="inline-flex items-center gap-1 font-medium text-stone-800 underline underline-offset-4 hover:text-stone-900 transition">
+                  <svg aria-hidden="true" class="h-3.5 w-3.5 shrink-0 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path>
+                    <path d="M9 3v15M15 6v15"></path>
+                  </svg>
+                  福華平面停車場
+                </a>
+                （免費）。
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-stone-200/50">
           <a href="https://www.google.com/maps/search/?api=1&query=台中市西屯區安和路129號台中福華大飯店" 
              target="_blank" 
              rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 border border-stone-300 rounded-full px-4 py-1.5 hover:border-stone-500 transition">
+             class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 hover:text-stone-900 border border-stone-300 rounded-full px-5 py-2 hover:border-stone-500 hover:bg-stone-50 transition shadow-sm">
             開啟 Google 地圖查看前往路線 ↗
           </a>
         </div>
@@ -531,86 +526,80 @@
   </section>
 
   <!-- 3. 動態照片牆 (讀取自照片牆資料夾) -->
-  <section id="gallerySection" class="hidden scroll-mt-24 bg-stone-100/70 py-20 px-4 sm:px-6 border-y border-stone-200/50">
-    <div class="max-w-4xl mx-auto text-center mb-8">
-      <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Our Story</span>
-      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">Moments & Memories</h2>
-      <p class="text-xs text-stone-400 mt-2 font-light">Ray 與 Stella 的幸福日常（可左右滑動或點擊切換）</p>
+  <section id="gallerySection" class="hidden scroll-mt-24 py-24 px-4 sm:px-6 border-y border-[#ebdccb]/60 bg-[#f4f1ea]/60">
+    <div class="max-w-4xl mx-auto text-center mb-10">
+      <span class="section-eyebrow">Our Story</span>
+      <h2 class="text-2xl sm:text-3xl font-serif-title mt-3 tracking-widest text-stone-800 font-normal">Moments & Memories</h2>
+      <p class="text-xs text-stone-500 mt-2 font-light tracking-wider">Ray 與 Stella 的幸福日常（可左右滑動或點擊切換）</p>
     </div>
 
-    <!-- 主展示輪播播放器：底層為同張照片放大模糊融合背景，上層為完整不裁切原圖 -->
-    <div id="carouselContainer" class="image-protection max-w-2xl mx-auto relative rounded-3xl overflow-hidden shadow-lg bg-stone-800 flex items-center justify-center aspect-[4/5] sm:aspect-[16/10] mb-4 touch-pan-y select-none">
-      
-      <!-- 底層：同張照片的模糊延伸背景，消除留白邊緣的突兀感 -->
+    <!-- 主展示輪播播放器 -->
+    <div id="carouselContainer" class="image-protection max-w-2xl mx-auto relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl bg-stone-900 flex items-center justify-center aspect-[4/5] sm:aspect-[16/10] mb-5 touch-pan-y select-none border-4 border-white/80">
       <img id="mainCarouselBg" draggable="false" referrerpolicy="no-referrer" src="" alt="" aria-hidden="true" class="image-protection absolute inset-0 w-full h-full object-cover blur-2xl scale-110 brightness-90 saturate-125 transition-opacity duration-500 opacity-0 pointer-events-none">
-      
-      <!-- 柔光遮罩微調，讓前景照片更立體突出 -->
-      <div class="absolute inset-0 bg-black/15 pointer-events-none"></div>
-
-      <!-- 上層：完整等比例顯示的清晰主照片 -->
+      <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
       <img id="mainCarouselImg" draggable="false" referrerpolicy="no-referrer" src="" alt="婚紗相片" class="image-protection relative z-10 w-full h-full object-contain drop-shadow-md transition-opacity duration-500 opacity-0 pointer-events-none">
       
-      <button type="button" aria-label="上一張" onclick="prevPhoto()" class="z-20 absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/75 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow active:scale-95">
+      <button type="button" aria-label="上一張" onclick="prevPhoto()" class="z-20 absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-md transition shadow-md active:scale-95 text-lg font-light">
         ‹
       </button>
-      <button type="button" aria-label="下一張" onclick="nextPhoto()" class="z-20 absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/75 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-sm transition shadow active:scale-95">
+      <button type="button" aria-label="下一張" onclick="nextPhoto()" class="z-20 absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-stone-800 flex items-center justify-center backdrop-blur-md transition shadow-md active:scale-95 text-lg font-light">
         ›
       </button>
       
-      <div id="photoCounter" class="z-20 absolute bottom-3 right-3 bg-black/50 text-white text-[11px] px-3 py-1 rounded-full backdrop-blur-sm">
+      <div id="photoCounter" class="z-20 absolute bottom-3 right-3 bg-black/60 text-white text-[11px] px-3.5 py-1 rounded-full backdrop-blur-md font-serif tracking-widest border border-white/10">
         1 / 1
       </div>
     </div>
 
-    <!-- 迷你單排膠捲縮圖列 (極小尺寸橫向排列，不佔手機垂直版面) -->
     <div class="max-w-2xl mx-auto">
-      <div id="photoGrid" class="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1.5 px-1"></div>
+      <div id="photoGrid" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-2 px-1"></div>
     </div>
   </section>
 
   <!-- RSVP 資料查詢：姓名或電話完整比對 -->
-  <section id="rsvpLookup" class="max-w-xl mx-auto px-6 pt-16 scroll-mt-24">
-    <div class="bg-white p-7 sm:p-9 rounded-2xl shadow-sm border border-stone-200/60">
-      <div class="text-center mb-6">
-        <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">RSVP Lookup</span>
-        <h2 class="text-xl sm:text-2xl font-serif-title mt-2 text-stone-800">查詢回函資料</h2>
-        <p class="text-xs text-stone-500 mt-2">輸入姓名或電話其中一項，須與報名資料完整相符。</p>
+  <section id="rsvpLookup" class="max-w-xl mx-auto px-6 pt-20 scroll-mt-24">
+    <div class="luxury-card p-8 sm:p-10 rounded-2xl">
+      <div class="text-center mb-7">
+        <span class="section-eyebrow">RSVP Lookup</span>
+        <h2 class="text-xl sm:text-2xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">查詢回函資料</h2>
+        <p class="text-xs text-stone-500 mt-2 font-light">輸入姓名或電話其中一項，須與報名資料完整相符。</p>
       </div>
-      <form id="rsvpLookupForm" class="space-y-3" novalidate>
+      <form id="rsvpLookupForm" class="space-y-3.5" novalidate>
         <label for="rsvpLookupQuery" class="sr-only">姓名或電話</label>
         <input type="text" id="rsvpLookupQuery" maxlength="100" autocomplete="off"
           placeholder="請輸入完整姓名或電話"
-          class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+          class="w-full px-4 py-3 text-sm">
         <button type="submit" id="rsvpLookupBtn"
-          class="w-full py-3 bg-stone-800 text-white rounded-xl text-xs sm:text-sm font-medium tracking-[0.15em] hover:bg-stone-900 transition disabled:opacity-50">
+          class="w-full py-3.5 btn-luxury-primary rounded-xl text-xs sm:text-sm font-medium tracking-[0.2em] transition disabled:opacity-50">
           查詢報名資料
         </button>
       </form>
       <p id="rsvpLookupStatus" role="status" aria-live="polite" class="hidden text-center text-sm mt-4"></p>
-      <div id="rsvpLookupResults" class="space-y-4 mt-4"></div>
+      <div id="rsvpLookupResults" class="space-y-4 mt-5"></div>
     </div>
   </section>
 
   <!-- 4. RSVP 出席回函表單區塊 -->
   <section id="rsvp" class="max-w-xl mx-auto py-24 px-6 scroll-mt-24">
     <div class="text-center mb-10">
-      <span class="text-xs uppercase tracking-[0.25em] text-stone-400 font-serif-title">Kindly Respond</span>
-      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2 text-stone-800">出席回函</h2>
-      <p id="deadlineNote" class="text-xs text-stone-400 mt-2">請於 2027 年 02 月 09 日 23:59:59（台北時間）前填寫，誠摯邀請您見證 Ray 與 Stella 的幸福時刻</p>
+      <span class="section-eyebrow">Kindly Respond</span>
+      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">出席回函</h2>
+      <p id="deadlineNote" class="text-xs text-stone-500 mt-2.5 font-light leading-relaxed">請於 2027 年 02 月 09 日 23:59:59（台北時間）前填寫，誠摯邀請您見證 Ray 與 Stella 的幸福時刻</p>
+      <div class="w-8 h-[1px] bg-[#c8b6a2] mx-auto mt-3"></div>
     </div>
 
     <!-- A. 表單正常填寫狀態 -->
-    <form id="rsvpForm" novalidate class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-stone-200/60 space-y-6">
+    <form id="rsvpForm" novalidate class="luxury-card p-8 sm:p-11 rounded-2xl space-y-6">
       
-      <!-- 第 1 題：男方 or 女方 (單選必填) -->
+      <!-- 第 1 題：男方 or 女方 -->
       <div>
         <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2.5 font-medium">您是哪一方的親友？ *</label>
-        <div class="grid grid-cols-2 gap-4">
-          <label class="flex items-center justify-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+        <div class="grid grid-cols-2 gap-3.5">
+          <label class="flex items-center justify-center p-3.5 border border-stone-200/80 rounded-xl cursor-pointer hover:bg-stone-50/70 transition text-sm text-stone-700">
             <input type="radio" name="side" value="男方" checked class="mr-2 accent-stone-800">
             男方 (榮欽)
           </label>
-          <label class="flex items-center justify-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+          <label class="flex items-center justify-center p-3.5 border border-stone-200/80 rounded-xl cursor-pointer hover:bg-stone-50/70 transition text-sm text-stone-700">
             <input type="radio" name="side" value="女方" class="mr-2 accent-stone-800">
             女方 (雅琦)
           </label>
@@ -620,7 +609,7 @@
       <!-- 姓名 (必填) -->
       <div>
         <label for="name" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">您的姓名 *</label>
-        <input type="text" id="name" placeholder="請填寫本名" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+        <input type="text" id="name" placeholder="請填寫本名" class="w-full px-4 py-2.5 text-sm">
       </div>
 
       <!-- 手機 (選填) -->
@@ -628,18 +617,18 @@
         <label for="phone" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">
           聯絡手機 <span class="text-stone-400 font-normal lowercase">(選填)</span>
         </label>
-        <input type="tel" id="phone" placeholder="0912-345-678" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+        <input type="tel" id="phone" placeholder="0912-345-678" class="w-full px-4 py-2.5 text-sm">
       </div>
 
       <!-- 出席調查 -->
       <div>
         <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">出席調查 *</label>
-        <div class="grid grid-cols-2 gap-4">
-          <label class="flex items-center justify-center p-3 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+        <div class="grid grid-cols-2 gap-3.5">
+          <label class="flex items-center justify-center p-3.5 border border-stone-200/80 rounded-xl cursor-pointer hover:bg-stone-50/70 transition text-sm text-stone-700">
             <input type="radio" name="attend" value="出席" checked class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(true)">
             確定出席
           </label>
-          <label class="flex items-center justify-center p-3 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+          <label class="flex items-center justify-center p-3.5 border border-stone-200/80 rounded-xl cursor-pointer hover:bg-stone-50/70 transition text-sm text-stone-700">
             <input type="radio" name="attend" value="不克出席" class="mr-2 accent-stone-800" onchange="window.toggleAttendDetails(false)">
             不克出席，心意祝福
           </label>
@@ -647,55 +636,55 @@
       </div>
 
       <!-- 確定出席時才顯示的計數器區塊 -->
-      <div id="attendDetails" class="space-y-5 border-t border-stone-100 pt-6">
-        <div class="flex items-center justify-between p-3.5 bg-stone-50/80 rounded-xl border border-stone-200/70">
+      <div id="attendDetails" class="space-y-4 border-t border-stone-200/60 pt-6">
+        <div class="flex items-center justify-between p-3.5 bg-stone-50/90 rounded-xl border border-stone-200/60">
           <div>
             <div class="text-sm font-medium text-stone-700">出席總人數</div>
-            <div class="text-xs text-stone-400">包含大人與需佔位之孩童</div>
+            <div class="text-xs text-stone-400 font-light">包含大人與需佔位之孩童</div>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-dec-headcount" onclick="window.adjustHeadcount(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">－</button>
-            <input type="text" id="headcount" value="1" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none">
-            <button type="button" onclick="window.adjustHeadcount(1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">＋</button>
+            <button type="button" id="btn-dec-headcount" onclick="window.adjustHeadcount(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
+            <input type="text" id="headcount" value="1" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <button type="button" onclick="window.adjustHeadcount(1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between p-3.5 bg-stone-50/80 rounded-xl border border-stone-200/70">
+        <div class="flex items-center justify-between p-3.5 bg-stone-50/90 rounded-xl border border-stone-200/60">
           <div>
             <div class="text-sm font-medium text-stone-700">素食餐點需求</div>
-            <div class="text-xs text-stone-400">需要安排全素/蛋奶素的人數</div>
+            <div class="text-xs text-stone-400 font-light">需要安排全素/蛋奶素的人數</div>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-dec-vegetarian" onclick="window.adjustRequirement('vegetarian', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">－</button>
-            <input type="text" id="vegetarian" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none">
-            <button type="button" onclick="window.adjustRequirement('vegetarian', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">＋</button>
+            <button type="button" id="btn-dec-vegetarian" onclick="window.adjustRequirement('vegetarian', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
+            <input type="text" id="vegetarian" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <button type="button" onclick="window.adjustRequirement('vegetarian', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between p-3.5 bg-stone-50/80 rounded-xl border border-stone-200/70">
+        <div class="flex items-center justify-between p-3.5 bg-stone-50/90 rounded-xl border border-stone-200/60">
           <div>
             <div class="text-sm font-medium text-stone-700">兒童座椅需求</div>
-            <div class="text-xs text-stone-400">飯店現場安排之嬰幼兒專用椅</div>
+            <div class="text-xs text-stone-400 font-light">飯店現場安排之嬰幼兒專用椅</div>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-dec-babyChairs" onclick="window.adjustRequirement('babyChairs', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">－</button>
-            <input type="text" id="babyChairs" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none">
-            <button type="button" onclick="window.adjustRequirement('babyChairs', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-200 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none">＋</button>
+            <button type="button" id="btn-dec-babyChairs" onclick="window.adjustRequirement('babyChairs', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
+            <input type="text" id="babyChairs" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <button type="button" onclick="window.adjustRequirement('babyChairs', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
       </div>
 
-      <!-- 喜帖需求：電子與實體可複選；不需要為互斥選項 -->
-      <div class="border-t border-stone-100 pt-6 space-y-4">
+      <!-- 喜帖需求 -->
+      <div class="border-t border-stone-200/60 pt-6 space-y-4">
         <div>
           <label class="block text-xs uppercase tracking-wider text-stone-600 mb-2.5 font-medium">是否需要喜帖？ *</label>
           <div class="space-y-2.5">
-            <label class="flex items-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+            <label class="flex items-center p-3.5 border border-stone-200/80 rounded-xl cursor-pointer hover:bg-stone-50/70 transition text-sm text-stone-700">
               <input type="checkbox" id="invitationNone" checked class="mr-2 accent-stone-800"
                 onchange="window.toggleInvitationOption('none')">
               不需要
             </label>
-            <label class="flex items-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+            <label class="flex items-center p-3.5 border border-stone-200/80 rounded-xl cursor-pointer hover:bg-stone-50/70 transition text-sm text-stone-700">
               <input type="checkbox" id="invitationElectronic" class="mr-2 accent-stone-800"
                 onchange="window.toggleInvitationOption('electronic')">
               我要電子喜帖
@@ -704,9 +693,9 @@
               <label for="invitationEmail" class="block text-xs tracking-wider text-stone-600 mb-2 font-medium">電子信箱 *</label>
               <input type="email" id="invitationEmail" maxlength="254" autocomplete="email"
                 placeholder="請輸入接收電子喜帖的信箱"
-                class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm">
+                class="w-full px-4 py-2.5 text-sm">
             </div>
-            <label class="flex items-center p-3.5 border border-stone-200 rounded-xl cursor-pointer hover:bg-stone-50 transition text-sm text-stone-700 has-[:checked]:border-stone-800 has-[:checked]:bg-stone-50/80 has-[:checked]:font-semibold">
+            <label class="flex items-center p-3.5 border border-stone-200/80 rounded-xl cursor-pointer hover:bg-stone-50/70 transition text-sm text-stone-700">
               <input type="checkbox" id="invitationPhysical" class="mr-2 accent-stone-800"
                 onchange="window.toggleInvitationOption('physical')">
               我要實體喜帖
@@ -715,7 +704,7 @@
               <label for="invitationAddress" class="block text-xs tracking-wider text-stone-600 mb-2 font-medium">收件地址 *</label>
               <textarea id="invitationAddress" rows="2" maxlength="300" autocomplete="street-address"
                 placeholder="請輸入實體喜帖收件地址"
-                class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm"></textarea>
+                class="w-full px-4 py-2.5 text-sm"></textarea>
             </div>
           </div>
         </div>
@@ -723,10 +712,10 @@
 
       <div>
         <label for="message" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">想對榮欽與雅琦說的話 / 其他備註</label>
-        <textarea id="message" rows="3" placeholder="留下您的暖心祝福，若有其他過敏原或特殊需求也可在此註記..." class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:outline-none focus:ring-1 focus:ring-stone-600 transition text-sm"></textarea>
+        <textarea id="message" rows="3" placeholder="留下您的暖心祝福，若有其他過敏原或特殊需求也可在此註記..." class="w-full px-4 py-2.5 text-sm"></textarea>
       </div>
 
-      <button type="submit" id="submitBtn" class="w-full py-3.5 bg-stone-800 text-white rounded-xl text-xs sm:text-sm font-medium tracking-[0.2em] uppercase hover:bg-stone-900 transition-all shadow-md active:scale-[0.99] cursor-pointer">
+      <button type="submit" id="submitBtn" class="w-full py-4 btn-luxury-primary rounded-xl text-xs sm:text-sm font-medium tracking-[0.2em] uppercase transition-all shadow-md active:scale-[0.99] cursor-pointer">
         確認送出回函
       </button>
 
@@ -734,9 +723,9 @@
       <div id="statusContainer" class="hidden space-y-4 pt-2">
         <div id="statusMsg" class="text-center text-sm font-medium"></div>
         <div id="rsvpConfirmationCard" role="status" aria-live="polite"
-          class="hidden bg-stone-50 border border-stone-200 rounded-2xl p-5 text-left space-y-3">
+          class="hidden bg-stone-50/90 border border-stone-200 rounded-2xl p-6 text-left space-y-3.5 shadow-sm">
         </div>
-        <div class="bg-[#06C755]/10 border border-[#06C755]/30 p-5 rounded-2xl text-center space-y-2.5">
+        <div class="bg-[#06C755]/10 border border-[#06C755]/25 p-5 rounded-2xl text-center space-y-2.5">
           <p class="text-xs text-stone-600">加入婚禮官方 LINE，獲取第一手交通指引與當日照片推播：</p>
           <a href="https://lin.ee/R0pgrO0" target="_blank" rel="noopener noreferrer" class="line-link-btn inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#06C755] text-white rounded-xl text-xs font-medium tracking-wider hover:bg-[#05b34c] transition shadow-sm">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.572.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.589-3.84 2.589-5.956z"/></svg>
@@ -747,13 +736,13 @@
     </form>
 
     <!-- B. 截止後提示卡片 -->
-    <div id="expiredCard" class="hidden bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-stone-200/60 text-center space-y-5">
+    <div id="expiredCard" class="hidden luxury-card p-8 sm:p-11 rounded-2xl text-center space-y-5">
       <div class="w-12 h-12 mx-auto rounded-full bg-rose-50 flex items-center justify-center text-rose-300 text-xl">💌</div>
-      <h3 class="text-lg font-semibold text-stone-800 font-serif-title">線上回函已截止</h3>
-      <div class="text-stone-600 text-sm leading-relaxed max-w-md mx-auto space-y-2 text-justify sm:text-center">
+      <h3 class="text-lg font-normal text-stone-800 font-serif-title tracking-wider">線上回函已截止</h3>
+      <div class="text-stone-600 text-sm leading-relaxed max-w-md mx-auto space-y-2 text-justify sm:text-center font-light">
         <p>親愛的朋友，謝謝您對我們的關心與祝福。</p>
         <p>為確保能為每位貴賓預留最舒適的座席與餐點，線上回函系統已截止並進入最後名單統整階段。</p>
-        <p class="pt-2 text-stone-700 font-medium">若您仍希望出席見證，或有任何行程上的變更，誠摯歡迎您直接透過 LINE 官方帳號與我們聯繫，我們將竭誠為您確認與安排。</p>
+        <p class="pt-2 text-stone-800 font-medium">若您仍希望出席見證，或有任何行程上的變更，誠摯歡迎您直接透過 LINE 官方帳號與我們聯繫，我們將竭誠為您確認與安排。</p>
       </div>
 
       <div class="pt-3">
@@ -763,53 +752,106 @@
         </a>
       </div>
 
-      <div class="pt-4 border-t border-stone-100 text-xs text-stone-400 font-serif-title tracking-wider">
+      <div class="pt-4 border-t border-stone-200/60 text-xs text-stone-400 font-cinzel tracking-widest">
         With Love, Ray & Stella
       </div>
     </div>
   </section>
 
   <!-- 5. 頁尾 -->
-  <footer class="text-center py-10 text-xs text-stone-400 border-t border-stone-200/40">
-    <p class="font-serif-title tracking-widest uppercase mb-1">With Love & Gratitude</p>
-    <p class="text-stone-600 font-medium">Ray & Stella (榮欽 & 雅琦)</p>
-    <p class="mt-1">2027.03.06 星期六 ｜ 台中福華大飯店 17F</p>
+  <footer class="text-center py-12 text-xs text-stone-400 border-t border-stone-200/60 bg-stone-50/50">
+    <p class="font-cinzel tracking-[0.25em] uppercase mb-1.5 text-stone-400">With Love & Gratitude</p>
+    <p class="text-stone-700 font-serif-title text-sm tracking-widest font-normal">Ray & Stella (榮欽 & 雅琦)</p>
+    <p class="mt-1.5 tracking-wider font-light text-[11px]">2027.03.06 星期六 ｜ 台中福華大飯店 17F</p>
   </footer>
 
   <!-- 6. 懸浮 LINE 按鈕 -->
   <aside aria-label="聯絡新人" class="fixed bottom-6 right-6 z-50 flex items-center group">
-    <span class="mr-2 hidden sm:block bg-stone-900/80 text-white text-[11px] px-3 py-1.5 rounded-full shadow backdrop-blur-sm opacity-90 transition">
+    <span class="mr-2.5 hidden sm:block bg-stone-900/80 text-white text-[11px] px-3.5 py-1.5 rounded-full shadow-md backdrop-blur-md opacity-90 transition font-light tracking-wider">
       婚禮官方 LINE
     </span>
-    <a href="https://lin.ee/R0pgrO0" target="_blank" rel="noopener noreferrer" class="line-link-btn w-12 h-12 bg-[#06C755] hover:bg-[#05b34c] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300">
+    <a href="https://lin.ee/R0pgrO0" target="_blank" rel="noopener noreferrer" class="line-link-btn w-12 h-12 bg-[#06C755] hover:bg-[#05b34c] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all duration-300">
       <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
         <path d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 4.269 8.846 10.019 9.572.391.084.922.258 1.057.592.121.303.079.778.039 1.085l-.171 1.027c-.053.303-.242 1.186 1.039.647 1.281-.54 6.911-4.069 9.428-6.967 1.739-1.907 2.589-3.84 2.589-5.956z"/>
       </svg>
     </a>
   </aside>
 
-  <!-- 點擊飯店地圖後顯示站內放大檢視，不直接導向原始圖片檔 -->
+  <!-- 點擊飯店地圖後顯示站內放大檢視 -->
   <div id="imageLightbox" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
     role="dialog" aria-modal="true" aria-label="放大檢視飯店周邊地圖" aria-hidden="true">
     <button id="closeImageLightbox" type="button" aria-label="關閉地圖放大檢視"
-      class="absolute right-4 top-4 z-10 w-11 h-11 rounded-full bg-white/90 text-stone-900 text-2xl shadow hover:bg-white">
+      class="absolute right-4 top-4 z-10 w-11 h-11 rounded-full bg-white/90 text-stone-900 text-2xl shadow hover:bg-white transition flex items-center justify-center">
       ×
     </button>
     <img id="imageLightboxImg" src="" alt="台中福華大飯店周邊交通地圖放大檢視"
-      draggable="false" class="image-protection max-h-[92vh] max-w-[96vw] object-contain">
+      draggable="false" class="image-protection max-h-[92vh] max-w-[96vw] object-contain rounded-lg">
   </div>
 
-  <!-- 邏輯腳本 -->
+  <!-- 邏輯腳本（含高質感 Loading 進度管理與完整後台對接架構） -->
   <script>
     const LINE_OFFICIAL_URL = "https://lin.ee/R0pgrO0";
     document.querySelectorAll(".line-link-btn").forEach(el => el.href = LINE_OFFICIAL_URL);
 
     const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwRoD0jXJfYl-FL8ze3rk-oFFuJuNesEAyeKihV1-ETxqFrW8hdRa3m4OhXsY0Aoup0/exec";
     const weddingDate = new Date("2027-03-06T12:00:00").getTime();
-    // 台北時間 2027/02/09 23:59:59 截止；使用次日 00:00 作為不含端點的截止時刻。
     const rsvpDeadline = new Date("2027-02-10T00:00:00+08:00").getTime();
 
-    // 防止一般使用者直接以右鍵選單另存或拖曳圖片；這不是可破解式的存取控制。
+    // ====================================================
+    // 全站資源載入率計算與動態進度條控制 (0% ~ 100%)
+    // ====================================================
+    let currentProgress = 0;
+    let targetProgress = 15;
+    let isPageLoaded = false;
+    const progressBar = document.getElementById("loaderProgressBar");
+    const progressText = document.getElementById("loaderProgressText");
+    const pageLoader = document.getElementById("pageLoader");
+    const pageBody = document.getElementById("pageBody");
+
+    function setTargetProgress(val) {
+      targetProgress = Math.max(targetProgress, Math.min(100, Math.round(val)));
+    }
+
+    // 數字與寬度流暢插值平滑更新
+    const progressInterval = setInterval(() => {
+      if (currentProgress < targetProgress) {
+        currentProgress += 1;
+        if (progressBar) progressBar.style.width = currentProgress + "%";
+        if (progressText) progressText.innerText = currentProgress + "%";
+      }
+
+      if (currentProgress >= 100 && !isPageLoaded) {
+        isPageLoaded = true;
+        clearInterval(progressInterval);
+        setTimeout(() => {
+          if (pageLoader) pageLoader.classList.add("loader-fade-out");
+          if (pageBody) pageBody.classList.remove("overflow-hidden");
+        }, 320);
+      }
+    }, 18);
+
+    // 防呆超時安全網：即使網路中斷或個別圖片超時，至多 6.5 秒內必定淡出進入網站
+    setTimeout(() => {
+      setTargetProgress(100);
+    }, 6500);
+
+    // 基礎 DOM 與字型就緒
+    window.addEventListener("DOMContentLoaded", () => {
+      setTargetProgress(25);
+    });
+
+    // 單張圖片真實預載入 Helper（返回 Promise）
+    function preloadSingleImage(url) {
+      return new Promise((resolve) => {
+        if (!url) return resolve();
+        const img = new Image();
+        img.onload = () => resolve();
+        img.onerror = () => resolve(); // 圖片若失敗亦順暢放行
+        img.src = url;
+      });
+    }
+
+    // 防止一般使用者直接以右鍵選單另存或拖曳圖片
     document.addEventListener("contextmenu", function(event) {
       const target = event.target;
       if (target && typeof target.closest === "function" &&
@@ -890,7 +932,7 @@
     }
 
     // ----------------------------------------------------
-    // 分流讀取：首頁大圖 vs 照片牆
+    // 分流讀取：首頁大圖 vs 照片牆（串接真載入進度計算）
     // ----------------------------------------------------
     let albumImages = [];
     let currentPhotoIdx = 0;
@@ -898,31 +940,40 @@
 
     fetch(GAS_ENDPOINT)
       .then(res => res.json())
-      .then(res => {
+      .then(async (res) => {
+        // GAS API 獲取成功，進度推至 50%
+        setTargetProgress(50);
+
         if (res.status === "success") {
-          // 1. 設定首頁專屬照片 (首頁資料夾唯一照片)
+          const tasks = [];
+
+          // 1. 設定首頁專屬照片
           if (res.heroImage) {
             const heroUrl = `https://drive.google.com/thumbnail?id=${res.heroImage}&sz=w1920`;
-            const heroEl = document.getElementById('heroBg');
-            heroEl.style.backgroundImage = `url('${heroUrl}')`;
+            tasks.push(preloadSingleImage(heroUrl).then(() => {
+              const heroEl = document.getElementById('heroBg');
+              if (heroEl) heroEl.style.backgroundImage = `url('${heroUrl}')`;
+            }));
           }
 
-          // 2. 從 Apps Script 回傳的 Google Drive 圖片 ID 顯示飯店地圖。
-          // 若 Drive 圖片無法直接載入，退回 GitHub 專案中的本地地圖圖片。
+          // 2. 顯示飯店地圖
           if (res.mapImage) {
             const mapImageEl = document.getElementById("hotelMapImage");
             const mapImageLinkEl = document.getElementById("hotelMapImageLink");
             if (mapImageEl && mapImageLinkEl) {
               const driveId = encodeURIComponent(res.mapImage);
+              const mapUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
               mapImageEl.onerror = function() {
                 mapImageEl.onerror = null;
                 mapImageEl.src = "./howard-hotel-map.jpg";
               };
-              mapImageEl.src = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
+              tasks.push(preloadSingleImage(mapUrl).then(() => {
+                mapImageEl.src = mapUrl;
+              }));
             }
           }
 
-          // 3. 設定照片牆相簿 (照片牆資料夾的所有照片，依檔案名稱自然排序)
+          // 3. 設定照片牆相簿 (預先預載前 3 張關鍵相片，確保輪播平順無延遲)
           if (res.galleryImages && res.galleryImages.length > 0) {
             albumImages = sortGalleryImagesByName(res.galleryImages);
             document.getElementById("gallerySection").classList.remove("hidden");
@@ -931,14 +982,39 @@
             if (albumImages.length > 1) {
               startAutoPlay();
             }
+
+            // 預載照片牆前幾張高畫質大圖
+            const preloadCount = Math.min(3, albumImages.length);
+            for (let i = 0; i < preloadCount; i++) {
+              const pUrl = `https://drive.google.com/thumbnail?id=${albumImages[i].id}&sz=w1200`;
+              tasks.push(preloadSingleImage(pUrl));
+            }
           }
+
+          // 動態根據完成的關鍵圖片數量推進進度 (50% -> 100%)
+          if (tasks.length > 0) {
+            let completed = 0;
+            tasks.forEach(taskPromise => {
+              taskPromise.then(() => {
+                completed++;
+                const dynamicPct = 50 + (completed / tasks.length) * 50;
+                setTargetProgress(dynamicPct);
+              });
+            });
+            await Promise.all(tasks);
+          } else {
+            setTargetProgress(100);
+          }
+        } else {
+          setTargetProgress(100);
         }
       })
       .catch(err => {
         console.warn("相片載入提示：尚未讀取到雲端相片，請確認 GAS 授權與部署。");
+        setTargetProgress(100);
       });
 
-    // 渲染底部迷你膠捲縮圖 (極小尺寸單排排列，節省手機垂直空間)
+    // 渲染底部迷你膠捲縮圖
     function renderPhotoWall(images) {
       const grid = document.getElementById("photoGrid");
       grid.innerHTML = "";
@@ -947,7 +1023,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("aria-label", `查看第 ${idx + 1} 張相片`);
-        btn.className = "image-protection thumb-item shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-stone-200 cursor-pointer transition-all duration-300 border-2 border-transparent opacity-45 hover:opacity-85";
+        btn.className = "image-protection thumb-item shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-lg overflow-hidden bg-stone-200 cursor-pointer transition-all duration-300 border-2 border-transparent opacity-40 hover:opacity-85";
         btn.onclick = () => {
           showPhoto(idx);
           resetAutoPlay();
@@ -959,13 +1035,13 @@
       });
     }
 
-    // 更新目前高亮的迷你縮圖，僅在縮圖列容器內水平捲動（避免 scrollIntoView 強制拉動整個頁面）
+    // 更新目前高亮的迷你縮圖
     function updateActiveThumb(idx) {
       const grid = document.getElementById("photoGrid");
       const thumbs = document.querySelectorAll(".thumb-item");
       thumbs.forEach((el, i) => {
         if (i === idx) {
-          el.classList.remove("border-transparent", "opacity-45");
+          el.classList.remove("border-transparent", "opacity-40");
           el.classList.add("border-stone-800", "opacity-100", "scale-105", "shadow-sm");
 
           if (grid) {
@@ -973,7 +1049,7 @@
             grid.scrollTo({ left: targetScrollLeft, behavior: "smooth" });
           }
         } else {
-          el.classList.add("border-transparent", "opacity-45");
+          el.classList.add("border-transparent", "opacity-40");
           el.classList.remove("border-stone-800", "opacity-100", "scale-105", "shadow-sm");
         }
       });
@@ -1015,7 +1091,6 @@
       resetAutoPlay();
     }
 
-    // 自動輪播：每 5 秒換下一張
     function startAutoPlay() {
       if (albumImages.length <= 1) return;
       clearInterval(autoPlayTimer);
@@ -1044,19 +1119,18 @@
       carousel.addEventListener("touchend", (e) => {
         const diffX = e.changedTouches[0].screenX - touchStartX;
         const diffY = e.changedTouches[0].screenY - touchStartY;
-        // 確保為水平滑動而非垂直捲動頁面，且滑動距離超過 40px
         if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
           if (diffX < 0) {
-            nextPhoto(); // 向左滑 -> 下一張
+            nextPhoto();
           } else {
-            prevPhoto(); // 向右滑 -> 上一張
+            prevPhoto();
           }
         }
       }, { passive: true });
     })();
 
     // ----------------------------------------------------
-    // 其他既有邏輯（倒數計時、表單連動、送出等）
+    // 倒數計時與表單連動
     // ----------------------------------------------------
     function checkDeadline() {
       const now = new Date().getTime();
@@ -1185,7 +1259,9 @@
 
     updateBtnStates();
 
-    // RSVP 送出：以 submissionId 做冪等重試，避免逾時或重複點擊造成重複列。
+    // ----------------------------------------------------
+    // RSVP 送出機制（冪等性重試與狀態管理）
+    // ----------------------------------------------------
     const RSVP_PENDING_KEY = "weddingRsvpPending_v1";
     const RSVP_MAX_ATTEMPTS = 3;
     const RSVP_REQUEST_TIMEOUT_MS = 35000;
@@ -1207,7 +1283,7 @@
       while (card.firstChild) card.removeChild(card.firstChild);
 
       const heading = document.createElement("h3");
-      heading.className = "font-semibold text-stone-800 text-sm";
+      heading.className = "font-medium text-stone-800 text-sm tracking-wide";
       heading.textContent = "我們收到的回函資料";
       card.appendChild(heading);
 
@@ -1256,7 +1332,7 @@
       card.appendChild(list);
 
       const note = document.createElement("p");
-      note.className = "mt-1 rounded-xl border border-[#e4e8df] border-l-4 border-l-[#7c8572] bg-[#f4f6f0] px-4 py-3 text-xs sm:text-sm text-stone-700 leading-relaxed";
+      note.className = "mt-2 rounded-xl border border-[#e2dacd] border-l-4 border-l-[#bfa181] bg-[#fdfbf7] px-4 py-3 text-xs sm:text-sm text-stone-700 leading-relaxed";
       note.textContent = "如需調整人數與需求，請重新填寫即可，系統會以最新資料為準，謝謝";
       card.appendChild(note);
 
@@ -1273,8 +1349,8 @@
       }
       msg.innerText = message;
       msg.className = type === "success"
-        ? "text-center text-sm text-emerald-600 block bg-emerald-50 py-3 rounded-xl"
-        : "text-center text-sm text-rose-500 block bg-rose-50 py-3 rounded-xl";
+        ? "text-center text-sm text-emerald-700 block bg-emerald-50/80 border border-emerald-200/60 py-3 rounded-xl"
+        : "text-center text-sm text-rose-600 block bg-rose-50/80 border border-rose-200/60 py-3 rounded-xl";
     }
 
     function lockRsvpFields(locked) {
@@ -1298,9 +1374,7 @@
     function savePendingSubmission() {
       try {
         sessionStorage.setItem(RSVP_PENDING_KEY, JSON.stringify(pendingRsvp));
-      } catch (err) {
-        // 若瀏覽器不允許 sessionStorage，當前頁面仍可使用記憶體中的同一 ID 重試。
-      }
+      } catch (err) {}
     }
 
     function clearPendingSubmission() {
@@ -1441,7 +1515,6 @@
           }
 
           if (result && result.result === "success") {
-            // 只有後台明確回覆 success 時，才顯示已收到的資料卡片。
             renderRsvpConfirmation(pendingRsvp.payload);
             clearPendingSubmission();
             lockRsvpFields(false);
@@ -1486,8 +1559,6 @@
         submitBtn.innerText = "確認送出回函";
         setRsvpStatus((lastError && lastError.message) || "資料有誤，請檢查後再送出。", "error");
       } else {
-        // 結果不明時保留相同 submissionId 與表單內容，只允許重試原回函，
-        // 以免伺服器已寫入但回應遺失時，使用者重新填寫造成重複紀錄。
         submitBtn.disabled = false;
         submitBtn.innerText = "重試確認送出";
         setRsvpStatus(
@@ -1500,7 +1571,9 @@
       isSubmittingRsvp = false;
     }
 
-    // 回函查詢：只將完整姓名或電話傳到 GAS，後台執行全字串比對。
+    // ----------------------------------------------------
+    // 回函查詢邏輯
+    // ----------------------------------------------------
     const lookupForm = document.getElementById("rsvpLookupForm");
     const lookupInput = document.getElementById("rsvpLookupQuery");
     const lookupButton = document.getElementById("rsvpLookupBtn");
@@ -1534,7 +1607,7 @@
 
       matches.forEach((record, index) => {
         const card = document.createElement("article");
-        card.className = "bg-stone-50 border border-stone-200 rounded-xl p-4 sm:p-5";
+        card.className = "bg-stone-50 border border-stone-200 rounded-xl p-5 shadow-2xs";
         const heading = document.createElement("h3");
         heading.className = "font-medium text-stone-800 text-sm mb-3";
         heading.textContent = matches.length > 1 ? `相符回函 ${index + 1}` : "報名資料";
@@ -1609,10 +1682,9 @@
       }
     });
 
-    // 若剛才送出後關閉或重新整理頁面，恢復待確認資料與同一個識別碼。
+    // 恢復待確認回函狀態
     pendingRsvp = getPendingSubmission();
     if (pendingRsvp) {
-      // 顯示已保存的內容，讓重新整理後的使用者知道正在確認哪一筆回函。
       const saved = pendingRsvp.payload;
       const sideRadio = Array.from(document.querySelectorAll('input[name="side"]'))
         .find(el => el.value === saved.side);
@@ -1630,7 +1702,6 @@
       document.getElementById("babyChairs").value = String(saved.babyChairs || 0);
 
       if (!Array.isArray(saved.invitationOptions)) {
-        // 舊版待確認資料沒有喜帖欄位，沿用預設「不需要」。
         saved.invitationOptions = ["不需要"];
       }
       const savedInvitationOptions = saved.invitationOptions;
@@ -1658,7 +1729,6 @@
         return;
       }
 
-      // 已有待確認的回函時，只能用原資料與原 ID 重試。
       if (pendingRsvp) {
         sendPendingRsvp();
         return;
