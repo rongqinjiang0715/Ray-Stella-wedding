@@ -282,6 +282,26 @@
       animation: monogramGlow 3.2s ease-in-out infinite;
     }
 
+    /* 照片牆縮圖載入中以柔和灰色骨架動畫呈現，不顯示替代文字。 */
+    @keyframes thumbSkeletonShimmer {
+      0% { background-position: 100% 0; }
+      100% { background-position: -100% 0; }
+    }
+    .thumb-item {
+      background-color: #e7e5e4;
+    }
+    .thumb-item.thumb-loading {
+      background-image: linear-gradient(100deg, #e7e5e4 25%, #f5f5f4 50%, #e7e5e4 75%);
+      background-size: 200% 100%;
+      animation: thumbSkeletonShimmer 1.25s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .thumb-item.thumb-loading {
+        animation: none;
+        background-position: center;
+      }
+    }
+
     @media (max-width: 640px) {
       nav[aria-label="頁面快速導覽"] {
         top: 0.75rem;
@@ -986,6 +1006,64 @@
     let currentPhotoIdx = 0;
     let autoPlayTimer = null;
 
+    // 私人 Drive 照片由 Apps Script 以執行者權限讀取；前端不再直接連到 Drive 圖片網址。
+    const privateImageUrlCache = new Map();
+    function getPrivateDriveImageUrl(fileId) {
+      const imageId = String(fileId || "").trim();
+      if (!/^[A-Za-z0-9_-]{10,200}$/.test(imageId)) {
+        return Promise.reject(new Error("照片識別碼格式不正確。"));
+      }
+
+      if (!privateImageUrlCache.has(imageId)) {
+        const imageEndpoint = GAS_ENDPOINT + "?action=image&id=" + encodeURIComponent(imageId);
+        const request = fetch(imageEndpoint)
+          .then(response => {
+            if (!response.ok) throw new Error("照片服務暫時無法使用。");
+            return response.json();
+          })
+          .then(result => {
+            if (!result || result.status !== "success" || !result.mimeType || !result.base64) {
+              throw new Error("後端無法讀取此照片。");
+            }
+            return "data:" + result.mimeType + ";base64," + result.base64;
+          });
+        privateImageUrlCache.set(imageId, request);
+        request.catch(() => privateImageUrlCache.delete(imageId));
+      }
+      return privateImageUrlCache.get(imageId);
+    }
+
+    function setPrivateImageSource(img, fileId) {
+      const thumbButton = img ? img.closest(".thumb-item") : null;
+      if (thumbButton) thumbButton.classList.add("thumb-loading");
+
+      getPrivateDriveImageUrl(fileId)
+        .then(imageUrl => {
+          if (!img || !img.isConnected) return;
+          img.onload = () => {
+            if (thumbButton) thumbButton.classList.remove("thumb-loading");
+          };
+          img.onerror = () => {
+            if (thumbButton) thumbButton.classList.remove("thumb-loading");
+          };
+          img.src = imageUrl;
+        })
+        .catch(error => {
+          if (thumbButton) thumbButton.classList.remove("thumb-loading");
+          console.warn("私人照片載入失敗：", error);
+        });
+    }
+
+    const privateImageObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            privateImageObserver.unobserve(entry.target);
+            setPrivateImageSource(entry.target, entry.target.dataset.privateDriveId);
+          });
+        })
+      : null;
+
     fetch(GAS_ENDPOINT)
       .then(res => res.json())
       .then(async (res) => {
@@ -997,10 +1075,13 @@
 
           // 1. 設定首頁專屬照片
           if (res.heroImage) {
-            const heroUrl = `https://drive.google.com/thumbnail?id=${res.heroImage}&sz=w1920`;
-            tasks.push(preloadSingleImage(heroUrl).then(() => {
-              const heroEl = document.getElementById('heroBg');
-              if (heroEl) heroEl.style.backgroundImage = `url('${heroUrl}')`;
+            tasks.push(getPrivateDriveImageUrl(res.heroImage).then(heroUrl => {
+              return preloadSingleImage(heroUrl).then(() => {
+                const heroEl = document.getElementById('heroBg');
+                if (heroEl) heroEl.style.backgroundImage = `url('${heroUrl}')`;
+              });
+            }).catch(error => {
+              console.warn("首頁照片載入失敗：", error);
             }));
           }
 
@@ -1009,14 +1090,17 @@
             const mapImageEl = document.getElementById("hotelMapImage");
             const mapImageLinkEl = document.getElementById("hotelMapImageLink");
             if (mapImageEl && mapImageLinkEl) {
-              const driveId = encodeURIComponent(res.mapImage);
-              const mapUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`;
               mapImageEl.onerror = function() {
                 mapImageEl.onerror = null;
                 mapImageEl.src = "./howard-hotel-map.jpg";
               };
-              tasks.push(preloadSingleImage(mapUrl).then(() => {
-                mapImageEl.src = mapUrl;
+              tasks.push(getPrivateDriveImageUrl(res.mapImage).then(mapUrl => {
+                return preloadSingleImage(mapUrl).then(() => {
+                  mapImageEl.src = mapUrl;
+                });
+              }).catch(error => {
+                console.warn("飯店地圖載入失敗：", error);
+                mapImageEl.src = "./howard-hotel-map.jpg";
               }));
             }
           }
@@ -1034,8 +1118,11 @@
             // 預載照片牆前幾張高畫質大圖
             const preloadCount = Math.min(3, albumImages.length);
             for (let i = 0; i < preloadCount; i++) {
-              const pUrl = `https://drive.google.com/thumbnail?id=${albumImages[i].id}&sz=w1200`;
-              tasks.push(preloadSingleImage(pUrl));
+              tasks.push(getPrivateDriveImageUrl(albumImages[i].id)
+                .then(preloadSingleImage)
+                .catch(error => {
+                  console.warn("照片預載失敗：", error);
+                }));
             }
           }
 
@@ -1067,7 +1154,6 @@
       const grid = document.getElementById("photoGrid");
       grid.innerHTML = "";
       images.forEach((img, idx) => {
-        const thumbUrl = `https://drive.google.com/thumbnail?id=${img.id}&sz=w200`;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("aria-label", `查看第 ${idx + 1} 張相片`);
@@ -1076,10 +1162,21 @@
           showPhoto(idx);
           resetAutoPlay();
         };
-        btn.innerHTML = `
-          <img draggable="false" referrerpolicy="no-referrer" src="${thumbUrl}" loading="lazy" class="image-protection w-full h-full object-cover pointer-events-none" alt="縮圖 ${idx + 1}">
-        `;
+
+        const thumb = document.createElement("img");
+        thumb.draggable = false;
+        thumb.loading = "lazy";
+        thumb.className = "image-protection w-full h-full object-cover pointer-events-none";
+        thumb.alt = ""; // 縮圖按鈕已有 aria-label；載入期間不顯示「縮圖 1」等替代文字。
+        thumb.dataset.privateDriveId = img.id;
+        btn.appendChild(thumb);
         grid.appendChild(btn);
+
+        if (privateImageObserver) {
+          privateImageObserver.observe(thumb);
+        } else {
+          setPrivateImageSource(thumb, img.id);
+        }
       });
     }
 
@@ -1103,26 +1200,39 @@
       });
     }
 
+    let photoLoadSequence = 0;
     function showPhoto(idx) {
       if (albumImages.length === 0) return;
       currentPhotoIdx = (idx + albumImages.length) % albumImages.length;
-      
+
+      const selectedPhoto = albumImages[currentPhotoIdx];
+      const sequence = ++photoLoadSequence;
       const mainImg = document.getElementById("mainCarouselImg");
       const mainBg = document.getElementById("mainCarouselBg");
       const counter = document.getElementById("photoCounter");
-      const photoUrl = `https://drive.google.com/thumbnail?id=${albumImages[currentPhotoIdx].id}&sz=w1200`;
-      
+
       mainImg.style.opacity = "0";
       if (mainBg) mainBg.style.opacity = "0";
 
       setTimeout(() => {
-        mainImg.src = photoUrl;
-        if (mainBg) mainBg.src = photoUrl;
+        getPrivateDriveImageUrl(selectedPhoto.id)
+          .then(photoUrl => {
+            if (sequence !== photoLoadSequence) return;
 
-        mainImg.onload = () => {
-          mainImg.style.opacity = "1";
-          if (mainBg) mainBg.style.opacity = "1";
-        };
+            mainImg.onload = () => {
+              if (sequence !== photoLoadSequence) return;
+              mainImg.style.opacity = "1";
+              if (mainBg) mainBg.style.opacity = "1";
+            };
+            mainImg.onerror = () => {
+              if (sequence === photoLoadSequence) console.warn("輪播照片載入失敗。");
+            };
+            mainImg.src = photoUrl;
+            if (mainBg) mainBg.src = photoUrl;
+          })
+          .catch(error => {
+            if (sequence === photoLoadSequence) console.warn("輪播照片讀取失敗：", error);
+          });
       }, 200);
 
       counter.innerText = `${currentPhotoIdx + 1} / ${albumImages.length}`;
