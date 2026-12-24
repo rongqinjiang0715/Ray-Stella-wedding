@@ -193,7 +193,8 @@
     /* 表單元件精緻化 */
     #rsvpForm input:not([type="radio"]):not([type="checkbox"]),
     #rsvpForm textarea,
-    #rsvpLookupQuery {
+    #rsvpLookupQuery,
+    #rsvpLookupPhoneLast3 {
       border: 1px solid var(--wedding-border);
       border-radius: 0.85rem;
       background-color: #faf8f5;
@@ -202,7 +203,8 @@
     }
     #rsvpForm input:focus,
     #rsvpForm textarea:focus,
-    #rsvpLookupQuery:focus {
+    #rsvpLookupQuery:focus,
+    #rsvpLookupPhoneLast3:focus {
       background-color: #ffffff;
       border-color: var(--wedding-gold);
       box-shadow: 0 0 0 4px var(--wedding-gold-glow);
@@ -408,12 +410,15 @@
       Ray & Stella
     </p>
     
-    <div class="text-xs sm:text-sm font-serif-title tracking-[0.25em] border-t border-b border-white/30 py-2.5 px-8 sm:px-12 mb-6 uppercase text-stone-200">
-      2027 . 03 . 06 星期六
+    <div class="flex items-center justify-center gap-2 sm:gap-3 border-t border-b border-white/30 py-3 px-5 sm:px-10 mb-6 text-stone-100">
+      <time datetime="2027-03-06" class="font-cinzel text-xl sm:text-2xl md:text-3xl tracking-[0.12em] sm:tracking-[0.16em] font-medium drop-shadow-sm">
+        2027 . 03 . 06
+      </time>
+      <span class="font-sans text-sm sm:text-base tracking-[0.12em] font-light">星期六</span>
     </div>
     
     <p class="text-xs sm:text-sm tracking-[0.22em] text-stone-300/95 font-light font-serif-title">
-      台中福華飯店 17F
+      台中福華飯店 <span class="font-sans font-semibold tracking-normal">17F</span>
     </p>
 
     <div id="countdown" class="mt-28 sm:mt-40 flex items-center gap-3 sm:gap-6 text-[10px] sm:text-xs tracking-[0.25em] uppercase px-6 sm:px-8 py-4 sm:py-5 rounded-2xl">
@@ -463,7 +468,11 @@
             📅
           </div>
           <h3 class="font-normal text-xl text-stone-800 mb-2 font-serif-title tracking-wider">Date & Time</h3>
-          <p class="text-stone-800 font-medium text-base font-serif-title tracking-wide">2027 年 03 月 06 日 (星期六)</p>
+          <p class="text-stone-800 font-medium text-base font-serif-title tracking-wide">
+            <span class="font-sans font-semibold tracking-normal">2027</span> 年
+            <span class="font-sans font-semibold tracking-normal">03</span> 月
+            <span class="font-sans font-semibold tracking-normal">06</span> 日 (星期六)
+          </p>
           <p class="text-xs sm:text-sm mt-2 text-stone-500 font-light tracking-wider">11:30 賓客入席 ｜ 12:00 準時開席</p>
         </div>
         <div class="mt-8 pt-6 border-t border-stone-200/50">
@@ -482,8 +491,8 @@
             📍
           </div>
           <h3 class="font-normal text-xl text-stone-800 mb-2 font-serif-title tracking-wider">交通與地圖資訊</h3>
-          <p class="text-stone-800 font-medium text-base font-serif-title tracking-wide">台中福華飯店 17F</p>
-          <p class="text-xs sm:text-sm mt-1 text-stone-500 font-light">407 臺中市西屯區福安里安和路 129 號</p>
+          <p class="text-stone-800 font-medium text-base font-serif-title tracking-wide">台中福華飯店 <span class="font-sans font-semibold tracking-normal">17F</span></p>
+          <p class="text-xs sm:text-sm mt-1 text-stone-500 font-light">臺中市西屯區福安里安和路 129 號</p>
           
           <a id="hotelMapImageLink" href="./howard-hotel-map.jpg"
              aria-haspopup="dialog"
@@ -576,19 +585,25 @@
     </div>
   </section>
 
-  <!-- RSVP 資料查詢：姓名或電話完整比對 -->
+  <!-- RSVP 資料查詢：姓名比對，同名不同電話時再驗證末三碼 -->
   <section id="rsvpLookup" class="max-w-xl mx-auto px-6 pt-20 scroll-mt-24">
     <div class="luxury-card p-8 sm:p-10 rounded-2xl">
       <div class="text-center mb-7">
         <span class="section-eyebrow">RSVP Lookup</span>
         <h2 class="text-xl sm:text-2xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">查詢回函資料</h2>
-        <p class="text-xs text-stone-500 mt-2 font-light">輸入姓名或電話其中一項，須與報名資料完整相符。</p>
+        <p class="text-xs text-stone-500 mt-2 font-light">請輸入完整姓名查詢</p>
       </div>
       <form id="rsvpLookupForm" class="space-y-3.5" novalidate>
-        <label for="rsvpLookupQuery" class="sr-only">姓名或電話</label>
+        <label for="rsvpLookupQuery" class="sr-only">姓名</label>
         <input type="text" id="rsvpLookupQuery" maxlength="100" autocomplete="off"
-          placeholder="請輸入完整姓名或電話"
+          placeholder="請輸入完整姓名"
           class="w-full px-4 py-3 text-sm">
+        <div id="rsvpLookupPhoneLast3Wrap" class="hidden">
+          <label for="rsvpLookupPhoneLast3" class="block text-xs tracking-wider text-stone-600 mb-2 font-medium">手機末三碼</label>
+          <input type="tel" id="rsvpLookupPhoneLast3" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off"
+            placeholder="請輸入手機末三碼"
+            class="w-full px-4 py-3 text-sm">
+        </div>
         <button type="submit" id="rsvpLookupBtn"
           class="w-full py-3.5 btn-luxury-primary rounded-xl text-xs sm:text-sm font-medium tracking-[0.2em] transition disabled:opacity-50">
           查詢報名資料
@@ -632,12 +647,12 @@
         <input type="text" id="name" placeholder="請填寫本名" class="w-full px-4 py-2.5 text-sm">
       </div>
 
-      <!-- 手機 (選填) -->
+      <!-- 手機末三碼 (必填) -->
       <div>
         <label for="phone" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">
-          聯絡手機 <span class="text-stone-400 font-normal lowercase">(選填)</span>
+          聯絡手機末三碼 *
         </label>
-        <input type="tel" id="phone" inputmode="numeric" pattern="[0-9]*" autocomplete="tel-national" placeholder="0912345678" class="w-full px-4 py-2.5 text-sm">
+        <input type="tel" id="phone" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" autocomplete="off" required placeholder="請輸入手機末三碼" class="w-full px-4 py-2.5 text-sm">
       </div>
 
       <!-- 出席調查 -->
@@ -660,11 +675,11 @@
         <div class="flex items-center justify-between p-3.5 bg-stone-50/90 rounded-xl border border-stone-200/60">
           <div>
             <div class="text-sm font-medium text-stone-700">出席總人數</div>
-            <div class="text-xs text-stone-400 font-light">包含大人與孩童</div>
+            <div class="text-xs text-stone-400 font-light">包含大人與孩童，最多 20 位</div>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="btn-dec-headcount" onclick="window.adjustHeadcount(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
-            <input type="text" id="headcount" value="1" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <input type="text" id="headcount" value="1" max="20" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
             <button type="button" onclick="window.adjustHeadcount(1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
@@ -676,7 +691,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="btn-dec-vegetarian" onclick="window.adjustRequirement('vegetarian', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
-            <input type="text" id="vegetarian" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <input type="text" id="vegetarian" value="0" max="20" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
             <button type="button" onclick="window.adjustRequirement('vegetarian', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
@@ -688,7 +703,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="btn-dec-babyChairs" onclick="window.adjustRequirement('babyChairs', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
-            <input type="text" id="babyChairs" value="0" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <input type="text" id="babyChairs" value="0" max="20" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
             <button type="button" onclick="window.adjustRequirement('babyChairs', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
@@ -810,6 +825,7 @@
 
     const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwRoD0jXJfYl-FL8ze3rk-oFFuJuNesEAyeKihV1-ETxqFrW8hdRa3m4OhXsY0Aoup0/exec";
     const weddingDate = new Date("2027-03-06T12:00:00").getTime();
+    const RSVP_MAX_ATTENDEES = 20;
     const rsvpDeadline = new Date("2027-02-10T00:00:00+08:00").getTime();
 
     // 依裝置系統選擇行事曆：iOS 使用 ICS 匯入，Android 與其他裝置使用 Google 行事曆。
@@ -1374,6 +1390,7 @@
 
       const minRequired = Math.max(1, vegVal + babyVal);
       if (newVal < minRequired) newVal = minRequired;
+      if (newVal > RSVP_MAX_ATTENDEES) newVal = RSVP_MAX_ATTENDEES;
 
       hcInput.value = newVal;
       updateBtnStates();
@@ -1384,6 +1401,10 @@
       let currentVal = parseInt(input.value, 10) || 0;
       let newVal = currentVal + delta;
       if (newVal < 0) newVal = 0;
+      const otherRequirementId = elementId === "vegetarian" ? "babyChairs" : "vegetarian";
+      const otherRequirement = parseInt(document.getElementById(otherRequirementId).value, 10) || 0;
+      const maxRequirement = Math.max(0, RSVP_MAX_ATTENDEES - otherRequirement);
+      if (newVal > maxRequirement) newVal = maxRequirement;
       input.value = newVal;
 
       const vegVal = parseInt(document.getElementById('vegetarian').value, 10) || 0;
@@ -1435,7 +1456,7 @@
       const fields = [
         ["親友方別", payload.side || "—"],
         ["姓名", payload.name || "—"],
-        ["聯絡手機", payload.phone || "未填寫"],
+        ["手機末三碼", payload.phone || "—"],
         ["出席狀態", payload.attend || "—"]
       ];
 
@@ -1479,6 +1500,14 @@
       card.appendChild(note);
 
       card.classList.remove("hidden");
+    }
+
+    function scrollToRsvpConfirmationCard() {
+      const card = document.getElementById("rsvpConfirmationCard");
+      if (!card) return;
+      window.requestAnimationFrame(() => {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
     }
 
     function setRsvpStatus(message, type) {
@@ -1540,11 +1569,10 @@
         return { error: "⚠️ 請填寫您的姓名" };
       }
       if (nameVal.length > 100) return { error: "姓名請勿超過 100 個字。" };
-      if (phoneVal && !/^[0-9]+$/.test(phoneVal)) {
+      if (!/^[0-9]{3}$/.test(phoneVal)) {
         document.getElementById("phone").focus();
-        return { error: "電話欄位僅能輸入數字。" };
+        return { error: "請輸入聯絡手機末三碼（3 位數字）。" };
       }
-      if (phoneVal.length > 30) return { error: "手機號碼請勿超過 30 個字。" };
 
       const headcount = isAttending ? Number(document.getElementById("headcount").value) : 0;
       const vegetarian = isAttending ? Number(document.getElementById("vegetarian").value) : 0;
@@ -1582,18 +1610,18 @@
 
       if (message.length > 1000) return { error: "留言請勿超過 1000 個字。" };
       if (isAttending &&
-          (!Number.isInteger(headcount) || headcount < 1 || headcount > 50 ||
-           !Number.isInteger(vegetarian) || vegetarian < 0 || vegetarian > 50 ||
-           !Number.isInteger(babyChairs) || babyChairs < 0 || babyChairs > 50 ||
+          (!Number.isInteger(headcount) || headcount < 1 || headcount > RSVP_MAX_ATTENDEES ||
+           !Number.isInteger(vegetarian) || vegetarian < 0 || vegetarian > RSVP_MAX_ATTENDEES ||
+           !Number.isInteger(babyChairs) || babyChairs < 0 || babyChairs > RSVP_MAX_ATTENDEES ||
            vegetarian + babyChairs > headcount)) {
-        return { error: "請確認出席人數與素食、兒童座椅需求（需求總數不得大於出席人數，單項最多 50 人）。" };
+        return { error: "請確認出席人數與素食、兒童座椅需求（需求總數不得大於出席人數，出席人數上限為 20 位）。" };
       }
 
       return {
         payload: {
           side: sideVal,
           name: nameVal,
-          phone: phoneVal || "未填寫",
+          phone: phoneVal,
           attend: isAttending ? "出席" : "不克出席",
           headcount: headcount,
           vegetarian: vegetarian,
@@ -1670,6 +1698,7 @@
                 : "❤️ 感謝您的回覆！榮欽與雅琦期待與您相聚。",
               "success"
             );
+            scrollToRsvpConfirmationCard();
             submitBtn.disabled = false;
             submitBtn.innerText = "確認送出回函";
             isSubmittingRsvp = false;
@@ -1718,6 +1747,8 @@
     const lookupButton = document.getElementById("rsvpLookupBtn");
     const lookupStatus = document.getElementById("rsvpLookupStatus");
     const lookupResults = document.getElementById("rsvpLookupResults");
+    const lookupPhoneLast3Wrap = document.getElementById("rsvpLookupPhoneLast3Wrap");
+    const lookupPhoneLast3Input = document.getElementById("rsvpLookupPhoneLast3");
 
     function showLookupStatus(message, isError) {
       lookupStatus.innerText = message;
@@ -1725,10 +1756,19 @@
         (isError ? "text-rose-600" : "text-stone-600");
     }
 
+    function scrollToLookupResult() {
+      const target = lookupResults.firstElementChild || lookupStatus;
+      if (!target) return;
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
     function renderLookupResults(matches) {
       lookupResults.innerHTML = "";
       if (!matches.length) {
-        showLookupStatus("查無相符的報名資料，請確認姓名或電話是否完整且正確。", false);
+        showLookupStatus("查無相符的報名資料，請確認姓名是否完整且正確。", false);
+        scrollToLookupResult();
         return;
       }
 
@@ -1737,7 +1777,6 @@
         ["提交時間", "submittedAt"],
         ["男女方", "side"],
         ["姓名", "name"],
-        ["電話", "phone"],
         ["是否出席", "attend"],
         ["出席人數", "headcount"],
         ["素食人數", "vegetarian"],
@@ -1767,15 +1806,42 @@
         card.appendChild(list);
         lookupResults.appendChild(card);
       });
+      scrollToLookupResult();
     }
+
+    let lookupNeedsPhoneLast3 = false;
+    lookupInput.addEventListener("input", function() {
+      lookupNeedsPhoneLast3 = false;
+      lookupPhoneLast3Wrap.classList.add("hidden");
+      lookupPhoneLast3Input.value = "";
+      lookupResults.innerHTML = "";
+      lookupStatus.className = "hidden";
+      lookupButton.innerText = "查詢報名資料";
+    });
+
+    lookupPhoneLast3Input.addEventListener("input", function() {
+      this.value = this.value.replace(/[^0-9]/g, "").slice(0, 3);
+    });
 
     lookupForm.addEventListener("submit", async function(e) {
       e.preventDefault();
       const query = lookupInput.value.trim();
       lookupResults.innerHTML = "";
       if (!query) {
-        showLookupStatus("請輸入完整姓名或電話。", true);
+        showLookupStatus("請輸入完整姓名。", true);
         lookupInput.focus();
+        return;
+      }
+      if (/^[0-9+\-\s()]+$/.test(query) && query.replace(/[^0-9]/g, "").length >= 3) {
+        showLookupStatus("回函查詢僅開放使用姓名，不提供電話查詢。", true);
+        lookupInput.focus();
+        return;
+      }
+
+      const phoneLast3 = lookupNeedsPhoneLast3 ? lookupPhoneLast3Input.value.trim() : "";
+      if (lookupNeedsPhoneLast3 && !/^[0-9]{3}$/.test(phoneLast3)) {
+        showLookupStatus("請輸入 3 位數的手機末三碼以確認身分。", true);
+        lookupPhoneLast3Input.focus();
         return;
       }
 
@@ -1787,10 +1853,12 @@
         const timeout = setTimeout(() => controller.abort(), 25000);
         let response;
         try {
+          const payload = { action: "lookup", query: query };
+          if (lookupNeedsPhoneLast3) payload.phoneLast3 = phoneLast3;
           response = await fetch(GAS_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "lookup", query: query }),
+            body: JSON.stringify(payload),
             signal: controller.signal
           });
         } finally {
@@ -1808,6 +1876,18 @@
         if (!response.ok || !result || result.result !== "success") {
           throw new Error((result && result.message) || "查詢暫時無法完成，請稍後再試。");
         }
+
+        if (result.requiresPhoneLast3 === true) {
+          lookupNeedsPhoneLast3 = true;
+          lookupPhoneLast3Wrap.classList.remove("hidden");
+          showLookupStatus("發現同名但電話不同的回函，請輸入報名時填寫的手機末三碼再查詢。", false);
+          lookupPhoneLast3Input.focus();
+          window.requestAnimationFrame(() => {
+            lookupPhoneLast3Wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          return;
+        }
+
         renderLookupResults(Array.isArray(result.matches) ? result.matches : []);
       } catch (error) {
         console.error("回函查詢失敗：", error);
@@ -1815,61 +1895,69 @@
           error.name === "AbortError" ? "查詢逾時，請稍後再試。" : (error.message || "查詢失敗，請稍後再試。"),
           true
         );
+        scrollToLookupResult();
       } finally {
         lookupButton.disabled = false;
-        lookupButton.innerText = "查詢";
+        lookupButton.innerText = lookupNeedsPhoneLast3 ? "使用末三碼查詢" : "查詢報名資料";
       }
     });
 
-    // 電話欄位只保留 0–9，包含鍵入與貼上的內容。
+    // 手機末三碼欄位只保留 0–9，並限制最多 3 位。
     const phoneInput = document.getElementById("phone");
     phoneInput.addEventListener("input", function() {
-      this.value = this.value.replace(/[^0-9]/g, "");
+      this.value = this.value.replace(/[^0-9]/g, "").slice(0, 3);
     });
 
     // 恢復待確認回函狀態
     pendingRsvp = getPendingSubmission();
     if (pendingRsvp) {
       const saved = pendingRsvp.payload;
-      const sideRadio = Array.from(document.querySelectorAll('input[name="side"]'))
-        .find(el => el.value === saved.side);
-      const savedAttend = saved.attend === "確定出席" ? "出席"
-        : (saved.attend === "禮到心意到" ? "不克出席" : saved.attend);
-      const attendRadio = Array.from(document.querySelectorAll('input[name="attend"]'))
-        .find(el => el.value === savedAttend);
-      if (sideRadio) sideRadio.checked = true;
-      if (attendRadio) attendRadio.checked = true;
-      document.getElementById("name").value = saved.name || "";
-      if (saved.phone && saved.phone !== "未填寫") {
-        saved.phone = String(saved.phone).replace(/[^0-9]/g, "");
-      }
-      document.getElementById("phone").value = saved.phone === "未填寫" ? "" : (saved.phone || "");
-      document.getElementById("message").value = saved.message || "";
-      document.getElementById("headcount").value = String(saved.headcount || 1);
-      document.getElementById("vegetarian").value = String(saved.vegetarian || 0);
-      document.getElementById("babyChairs").value = String(saved.babyChairs || 0);
-
-      if (!Array.isArray(saved.invitationOptions)) {
-        saved.invitationOptions = [];
+      const savedPhoneDigits = String(saved.phone || "").replace(/[^0-9]/g, "");
+      if (savedPhoneDigits.length < 3) {
+        clearPendingSubmission();
+        setRsvpStatus("偵測到舊版未確認回函沒有有效的手機末三碼，請重新填寫並送出回函。", "error");
       } else {
-        saved.invitationOptions = saved.invitationOptions.filter(function(option) {
-          return option === "電子喜帖" || option === "實體喜帖";
-        });
+        // 將舊版待送出的完整電話遷移為末三碼，沿用原 submissionId 安全重試。
+        saved.phone = savedPhoneDigits.slice(-3);
+        savePendingSubmission();
+
+        const sideRadio = Array.from(document.querySelectorAll('input[name="side"]'))
+          .find(el => el.value === saved.side);
+        const savedAttend = saved.attend === "確定出席" ? "出席"
+          : (saved.attend === "禮到心意到" ? "不克出席" : saved.attend);
+        const attendRadio = Array.from(document.querySelectorAll('input[name="attend"]'))
+          .find(el => el.value === savedAttend);
+        if (sideRadio) sideRadio.checked = true;
+        if (attendRadio) attendRadio.checked = true;
+        document.getElementById("name").value = saved.name || "";
+        document.getElementById("phone").value = saved.phone;
+        document.getElementById("message").value = saved.message || "";
+        document.getElementById("headcount").value = String(saved.headcount || 1);
+        document.getElementById("vegetarian").value = String(saved.vegetarian || 0);
+        document.getElementById("babyChairs").value = String(saved.babyChairs || 0);
+
+        if (!Array.isArray(saved.invitationOptions)) {
+          saved.invitationOptions = [];
+        } else {
+          saved.invitationOptions = saved.invitationOptions.filter(function(option) {
+            return option === "電子喜帖" || option === "實體喜帖";
+          });
+        }
+        const savedInvitationOptions = saved.invitationOptions;
+        document.getElementById("invitationElectronic").checked = savedInvitationOptions.indexOf("電子喜帖") !== -1;
+        document.getElementById("invitationPhysical").checked = savedInvitationOptions.indexOf("實體喜帖") !== -1;
+        document.getElementById("invitationEmail").value = saved.email || "";
+        document.getElementById("invitationAddress").value = saved.mailingAddress || "";
+        window.toggleInvitationOption("sync");
+
+        window.toggleAttendDetails(savedAttend === "出席");
+        updateBtnStates();
+
+        lockRsvpFields(true);
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.innerText = "重試確認送出";
+        setRsvpStatus("偵測到尚未確認完成的回函。請按「重試確認送出」確認結果。", "error");
       }
-      const savedInvitationOptions = saved.invitationOptions;
-      document.getElementById("invitationElectronic").checked = savedInvitationOptions.indexOf("電子喜帖") !== -1;
-      document.getElementById("invitationPhysical").checked = savedInvitationOptions.indexOf("實體喜帖") !== -1;
-      document.getElementById("invitationEmail").value = saved.email || "";
-      document.getElementById("invitationAddress").value = saved.mailingAddress || "";
-      window.toggleInvitationOption("sync");
-
-      window.toggleAttendDetails(savedAttend === "出席");
-      updateBtnStates();
-
-      lockRsvpFields(true);
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.innerText = "重試確認送出";
-      setRsvpStatus("偵測到尚未確認完成的回函。請按「重試確認送出」確認結果。", "error");
     }
 
     document.getElementById("rsvpForm").addEventListener("submit", function(e) {
