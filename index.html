@@ -559,7 +559,7 @@
     <div class="max-w-4xl mx-auto text-center mb-10">
       <span class="section-eyebrow">Our Story</span>
       <h2 class="text-2xl sm:text-3xl font-serif-title mt-3 tracking-widest text-stone-800 font-normal">Moments & Memories</h2>
-      <p class="text-xs text-stone-500 mt-2 font-light tracking-wider">榮欽 與 雅琦 的幸福日常</p>
+      <p class="text-xs text-stone-500 mt-2 font-light tracking-wider">我們的幸福日常</p>
     </div>
 
     <!-- 主展示輪播播放器 -->
@@ -590,23 +590,21 @@
     <div class="luxury-card p-8 sm:p-10 rounded-2xl">
       <div class="text-center mb-7">
         <span class="section-eyebrow">RSVP Lookup</span>
-        <h2 class="text-xl sm:text-2xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">查詢回函資料</h2>
-        <p class="text-xs text-stone-500 mt-2 font-light">請輸入完整姓名查詢</p>
+        <h2 class="text-xl sm:text-2xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">查詢您的回函</h2>
       </div>
       <form id="rsvpLookupForm" class="space-y-3.5" novalidate>
         <label for="rsvpLookupQuery" class="sr-only">姓名</label>
         <input type="text" id="rsvpLookupQuery" maxlength="100" autocomplete="off"
-          placeholder="請輸入完整姓名"
+          placeholder="請輸入姓名"
           class="w-full px-4 py-3 text-sm">
-        <div id="rsvpLookupPhoneLast3Wrap" class="hidden">
-          <label for="rsvpLookupPhoneLast3" class="block text-xs tracking-wider text-stone-600 mb-2 font-medium">手機末三碼</label>
-          <input type="tel" id="rsvpLookupPhoneLast3" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off"
+        <div id="rsvpLookupPhoneLast3Wrap">
+          <input type="tel" id="rsvpLookupPhoneLast3" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" autocomplete="off" required
             placeholder="請輸入手機末三碼"
             class="w-full px-4 py-3 text-sm">
         </div>
         <button type="submit" id="rsvpLookupBtn"
           class="w-full py-3.5 btn-luxury-primary rounded-xl text-xs sm:text-sm font-medium tracking-[0.2em] transition disabled:opacity-50">
-          查詢報名資料
+          查詢
         </button>
       </form>
       <p id="rsvpLookupStatus" role="status" aria-live="polite" class="hidden text-center text-sm mt-4"></p>
@@ -618,8 +616,9 @@
   <section id="rsvp" class="max-w-xl mx-auto py-24 px-6 scroll-mt-24">
     <div class="text-center mb-10">
       <span class="section-eyebrow">Kindly Respond</span>
-      <h2 class="text-2xl sm:text-3xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">出席回函</h2>
-      <p id="deadlineNote" class="text-xs text-stone-500 mt-2.5 font-light leading-relaxed">請於 2027 年 02 月 09 日 23:59:59前填寫，誠摯邀請您見證我們的幸福時刻</p>
+      <h2 class="text-2xl sm:text-2xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">誠摯邀請您</h2>
+      <h2 class="text-2xl sm:text-2xl font-serif-title mt-2.5 text-stone-800 font-normal tracking-wider">參與我們的幸福時刻❤️</h2>
+      <p id="deadlineNote" class="text-xs text-stone-500 mt-2.5 font-light leading-relaxed">線上回函截止於 2027 年 02 月 09 日 23:59:59</p>
       <div class="w-8 h-[1px] bg-[#c8b6a2] mx-auto mt-3"></div>
     </div>
 
@@ -644,7 +643,7 @@
       <!-- 姓名 (必填) -->
       <div>
         <label for="name" class="block text-xs uppercase tracking-wider text-stone-600 mb-2 font-medium">您的姓名 *</label>
-        <input type="text" id="name" placeholder="請填寫本名" class="w-full px-4 py-2.5 text-sm">
+        <input type="text" id="name" maxlength="100" autocomplete="name" placeholder="請輸入姓名" class="w-full px-4 py-2.5 text-sm">
       </div>
 
       <!-- 手機末三碼 (必填) -->
@@ -675,11 +674,11 @@
         <div class="flex items-center justify-between p-3.5 bg-stone-50/90 rounded-xl border border-stone-200/60">
           <div>
             <div class="text-sm font-medium text-stone-700">出席總人數</div>
-            <div class="text-xs text-stone-400 font-light">包含大人與孩童，最多 20 位</div>
+            <div class="text-xs text-stone-400 font-light">包含大人與孩童</div>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="btn-dec-headcount" onclick="window.adjustHeadcount(-1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
-            <input type="text" id="headcount" value="1" max="20" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <input type="text" id="headcount" value="1" max="30" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
             <button type="button" onclick="window.adjustHeadcount(1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
@@ -687,11 +686,11 @@
         <div class="flex items-center justify-between p-3.5 bg-stone-50/90 rounded-xl border border-stone-200/60">
           <div>
             <div class="text-sm font-medium text-stone-700">素食餐點需求</div>
-            <div class="text-xs text-stone-400 font-light">需要安排全素/蛋奶素的人數</div>
+            <div class="text-xs text-stone-400 font-light">需要安排素的人數</div>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="btn-dec-vegetarian" onclick="window.adjustRequirement('vegetarian', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
-            <input type="text" id="vegetarian" value="0" max="20" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <input type="text" id="vegetarian" value="0" max="30" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
             <button type="button" onclick="window.adjustRequirement('vegetarian', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
@@ -703,7 +702,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button type="button" id="btn-dec-babyChairs" onclick="window.adjustRequirement('babyChairs', -1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">－</button>
-            <input type="text" id="babyChairs" value="0" max="20" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
+            <input type="text" id="babyChairs" value="0" max="30" readonly class="w-10 text-center bg-transparent font-semibold text-stone-800 text-base select-none outline-none font-serif">
             <button type="button" onclick="window.adjustRequirement('babyChairs', 1)" class="w-8 h-8 flex items-center justify-center rounded-lg bg-white border border-stone-300 text-stone-600 hover:bg-stone-100 active:scale-95 text-base font-semibold transition select-none shadow-2xs">＋</button>
           </div>
         </div>
@@ -825,8 +824,19 @@
 
     const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwRoD0jXJfYl-FL8ze3rk-oFFuJuNesEAyeKihV1-ETxqFrW8hdRa3m4OhXsY0Aoup0/exec";
     const weddingDate = new Date("2027-03-06T12:00:00").getTime();
-    const RSVP_MAX_ATTENDEES = 20;
+    const RSVP_MAX_ATTENDEES = 30;
     const rsvpDeadline = new Date("2027-02-10T00:00:00+08:00").getTime();
+
+    const RSVP_NAME_INVALID_CHARS = /[^A-Za-z\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF ]/g;
+
+    function sanitizeRsvpName(value) {
+      return String(value || "").replace(RSVP_NAME_INVALID_CHARS, "");
+    }
+
+    function isValidRsvpName(value) {
+      return /^[A-Za-z\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF ]+$/.test(value) &&
+        /[A-Za-z\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/.test(value);
+    }
 
     // 依裝置系統選擇行事曆：iOS 使用 ICS 匯入，Android 與其他裝置使用 Google 行事曆。
     (function configureCalendarLink() {
@@ -1568,6 +1578,10 @@
         document.getElementById("name").focus();
         return { error: "⚠️ 請填寫您的姓名" };
       }
+      if (!isValidRsvpName(nameVal)) {
+        document.getElementById("name").focus();
+        return { error: "姓名僅可輸入中文、英文字母與空格。" };
+      }
       if (nameVal.length > 100) return { error: "姓名請勿超過 100 個字。" };
       if (!/^[0-9]{3}$/.test(phoneVal)) {
         document.getElementById("phone").focus();
@@ -1614,7 +1628,7 @@
            !Number.isInteger(vegetarian) || vegetarian < 0 || vegetarian > RSVP_MAX_ATTENDEES ||
            !Number.isInteger(babyChairs) || babyChairs < 0 || babyChairs > RSVP_MAX_ATTENDEES ||
            vegetarian + babyChairs > headcount)) {
-        return { error: "請確認出席人數與素食、兒童座椅需求（需求總數不得大於出席人數，出席人數上限為 20 位）。" };
+        return { error: "請確認出席人數與素食、兒童座椅需求（需求總數不得大於出席人數，出席人數上限為 30 位）。" };
       }
 
       return {
@@ -1809,11 +1823,8 @@
       scrollToLookupResult();
     }
 
-    let lookupNeedsPhoneLast3 = false;
     lookupInput.addEventListener("input", function() {
-      lookupNeedsPhoneLast3 = false;
-      lookupPhoneLast3Wrap.classList.add("hidden");
-      lookupPhoneLast3Input.value = "";
+      this.value = sanitizeRsvpName(this.value);
       lookupResults.innerHTML = "";
       lookupStatus.className = "hidden";
       lookupButton.innerText = "查詢報名資料";
@@ -1821,6 +1832,11 @@
 
     lookupPhoneLast3Input.addEventListener("input", function() {
       this.value = this.value.replace(/[^0-9]/g, "").slice(0, 3);
+    });
+
+    const rsvpNameInput = document.getElementById("name");
+    rsvpNameInput.addEventListener("input", function() {
+      this.value = sanitizeRsvpName(this.value);
     });
 
     lookupForm.addEventListener("submit", async function(e) {
@@ -1832,15 +1848,15 @@
         lookupInput.focus();
         return;
       }
-      if (/^[0-9+\-\s()]+$/.test(query) && query.replace(/[^0-9]/g, "").length >= 3) {
-        showLookupStatus("回函查詢僅開放使用姓名，不提供電話查詢。", true);
+      if (!isValidRsvpName(query)) {
+        showLookupStatus("姓名僅可輸入中文、英文字母與空格。", true);
         lookupInput.focus();
         return;
       }
 
-      const phoneLast3 = lookupNeedsPhoneLast3 ? lookupPhoneLast3Input.value.trim() : "";
-      if (lookupNeedsPhoneLast3 && !/^[0-9]{3}$/.test(phoneLast3)) {
-        showLookupStatus("請輸入 3 位數的手機末三碼以確認身分。", true);
+      const phoneLast3 = lookupPhoneLast3Input.value.trim();
+      if (!/^[0-9]{3}$/.test(phoneLast3)) {
+        showLookupStatus("請輸入報名時填寫的手機末三碼（3 位數字）。", true);
         lookupPhoneLast3Input.focus();
         return;
       }
@@ -1853,8 +1869,7 @@
         const timeout = setTimeout(() => controller.abort(), 25000);
         let response;
         try {
-          const payload = { action: "lookup", query: query };
-          if (lookupNeedsPhoneLast3) payload.phoneLast3 = phoneLast3;
+          const payload = { action: "lookup", query: query, phoneLast3: phoneLast3 };
           response = await fetch(GAS_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1877,17 +1892,6 @@
           throw new Error((result && result.message) || "查詢暫時無法完成，請稍後再試。");
         }
 
-        if (result.requiresPhoneLast3 === true) {
-          lookupNeedsPhoneLast3 = true;
-          lookupPhoneLast3Wrap.classList.remove("hidden");
-          showLookupStatus("發現同名但電話不同的回函，請輸入報名時填寫的手機末三碼再查詢。", false);
-          lookupPhoneLast3Input.focus();
-          window.requestAnimationFrame(() => {
-            lookupPhoneLast3Wrap.scrollIntoView({ behavior: "smooth", block: "center" });
-          });
-          return;
-        }
-
         renderLookupResults(Array.isArray(result.matches) ? result.matches : []);
       } catch (error) {
         console.error("回函查詢失敗：", error);
@@ -1898,7 +1902,7 @@
         scrollToLookupResult();
       } finally {
         lookupButton.disabled = false;
-        lookupButton.innerText = lookupNeedsPhoneLast3 ? "使用末三碼查詢" : "查詢報名資料";
+        lookupButton.innerText = "查詢報名資料";
       }
     });
 
@@ -1919,6 +1923,7 @@
       } else {
         // 將舊版待送出的完整電話遷移為末三碼，沿用原 submissionId 安全重試。
         saved.phone = savedPhoneDigits.slice(-3);
+        saved.name = sanitizeRsvpName(saved.name || "");
         savePendingSubmission();
 
         const sideRadio = Array.from(document.querySelectorAll('input[name="side"]'))
