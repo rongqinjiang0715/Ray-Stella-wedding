@@ -390,7 +390,7 @@
   </nav>
 
 <!-- 1. 首頁主視覺橫幅 (Hero Section) -->
-  <header id="top" class="relative min-h-screen flex flex-col justify-start items-center text-center text-white px-4 pt-20 sm:pt-12 md:pt-14 pb-8">
+  <header id="top" class="relative min-h-screen flex flex-col justify-start items-center text-center text-white px-4 pt-48 sm:pt-40 md:pt-44 pb-8">
     <div class="hero-frame"></div>
 
     <div id="heroStage" class="image-protection absolute inset-0 -z-10 overflow-hidden bg-stone-900 flex items-center justify-center">
@@ -404,27 +404,23 @@
         <div class="absolute inset-0"></div>
       </div>
 
-<!-- 暖色漸層色遮：頂部微奶油暖霧提升對比，中段保留人物通透度，底部香檳暖棕襯托日期與倒數 -->
-      <div class="absolute inset-0 pointer-events-none"
-        style="background:
-          linear-gradient(180deg, rgba(246, 236, 223, 0.56) 0%, rgba(243, 229, 211, 0.24) 24%, rgba(235, 214, 190, 0.08) 52%, rgba(92, 72, 54, 0.34) 82%, rgba(62, 48, 36, 0.52) 100%),
-          radial-gradient(circle at 50% 42%, rgba(255, 248, 238, 0.05) 0%, rgba(168, 134, 102, 0.24) 100%);"></div>
+
     </div>
 
-    <!-- 上半部：留在頭頂留白處（搭配奶油暖色遮的深暖棕字體與柔白光暈） -->
-    <p class="font-cinzel tracking-[0.35em] text-[11px] sm:text-xs uppercase text-[#4d3c2d] mb-2 sm:mb-1 font-medium [text-shadow:0_1px_10px_rgba(255,250,242,0.95)]">
+    <!-- 上半部：留在頭頂留白處 -->
+    <p class="font-cinzel tracking-[0.35em] text-[11px] sm:text-xs uppercase text-stone-300/90 mb-2 sm:mb-1 font-light">
       Together with their families
     </p>
     
-    <h1 class="text-4xl sm:text-5xl md:text-6xl font-serif-title tracking-[0.16em] mb-2 sm:mb-1 font-medium text-[#261b13] [text-shadow:0_2px_14px_rgba(255,250,242,0.95)]">
-      榮欽 <span class="font-serif-title text-3xl sm:text-4xl font-semibold italic text-[#946437] mx-2">&</span> 雅琦
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-serif-title tracking-[0.16em] mb-2 sm:mb-1 font-normal text-stone-100 drop-shadow-md">
+      榮欽 <span class="font-serif-title text-3xl sm:text-4xl font-light italic text-[#ebdccb] mx-2">&</span> 雅琦
     </h1>
-    <p class="font-cinzel tracking-[0.3em] text-xs sm:text-sm text-[#4d3c2d] uppercase font-medium [text-shadow:0_1px_10px_rgba(255,250,242,0.95)]">
+    <p class="font-cinzel tracking-[0.3em] text-xs sm:text-sm text-stone-300 uppercase font-light">
       Ray & Stella
     </p>
     
-    <!-- 下半部：利用 mt-auto 推到膝蓋位置（倒數計時器上方） -->
-    <div class="mt-auto mb-5 flex flex-col items-center">
+    <!-- 中上半部：往上移動到黑色樹影剪影區，避開下方人物 -->
+    <div class="mt-4 sm:mt-6 md:mt-7 mb-5 flex flex-col items-center">
       <div class="flex items-center justify-center gap-2 sm:gap-3 border-t border-b border-white/30 py-3 px-5 sm:px-10 mb-3 text-stone-100">
         <time datetime="2027-03-06" class="font-cinzel text-xl sm:text-2xl md:text-3xl tracking-[0.12em] sm:tracking-[0.16em] font-medium drop-shadow-sm">
           2027 . 03 . 06
@@ -437,8 +433,8 @@
       </p>
     </div>
 
-    <!-- 倒數計時器 -->
-    <div id="countdown" class="flex items-center gap-3 sm:gap-6 text-[10px] sm:text-xs tracking-[0.25em] uppercase px-6 sm:px-8 py-4 sm:py-5 rounded-2xl">
+    <!-- 倒數計時器：移至白色外套人物腰部高度 -->
+    <div id="countdown" class="mt-auto mb-4 sm:mb-6 flex items-center gap-3 sm:gap-6 text-[10px] sm:text-xs tracking-[0.25em] uppercase px-6 sm:px-8 py-4 sm:py-5 rounded-2xl">
       <div class="text-center min-w-[3.2rem]">
         <span id="days" class="text-2xl sm:text-4xl font-light font-serif-title block text-[#f4ece4] leading-none mb-1">--</span>
         <span class="text-[9px] text-stone-300/80 font-cinzel">Days</span>
@@ -460,7 +456,7 @@
       </div>
     </div>
 
-    <a href="#details" aria-label="向下滑動查看婚禮資訊" class="mt-6 flex flex-col items-center gap-2 text-stone-300/80 hover:text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full p-2">
+    <a href="#details" aria-label="向下滑動查看婚禮資訊" class="mt-2 flex flex-col items-center gap-2 text-stone-300/80 hover:text-white transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full p-2">
       <span class="text-[10px] tracking-[0.3em] font-cinzel uppercase">Scroll</span>
       <span class="scroll-cue-icon w-8 h-8 rounded-full border border-white/30 flex items-center justify-center backdrop-blur-md bg-white/5" aria-hidden="true">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
