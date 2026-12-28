@@ -751,6 +751,11 @@
       <!-- 提交成功後的提示與 LINE 邀請卡片 -->
       <div id="statusContainer" class="hidden space-y-4 pt-2">
         <div id="statusMsg" class="text-center text-sm font-medium"></div>
+        <div id="maleSideCookieNotice" role="status" aria-live="polite"
+          class="hidden rounded-xl border border-amber-300 border-l-4 border-l-amber-500 bg-amber-50 px-5 py-4 text-left text-sm font-semibold leading-relaxed text-amber-950 shadow-md">
+          溫馨提醒：<br>
+		  不分賓客共享喜悅，男方也有喜餅唷😉
+        </div>
         <div id="rsvpConfirmationCard" role="status" aria-live="polite"
           class="hidden bg-stone-50/90 border border-stone-200 rounded-2xl p-6 text-left space-y-3.5 shadow-sm">
         </div>
@@ -819,10 +824,13 @@
 
   <!-- 邏輯腳本（含高質感 Loading 進度管理與完整後台對接架構） -->
   <script>
+    // 男方親友喜餅提醒開關：true 啟用、false 停用。
+    const ENABLE_MALE_SIDE_COOKIE_NOTICE = true;
+
     const LINE_OFFICIAL_URL = "https://lin.ee/R0pgrO0";
     document.querySelectorAll(".line-link-btn").forEach(el => el.href = LINE_OFFICIAL_URL);
 
-    const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbwRoD0jXJfYl-FL8ze3rk-oFFuJuNesEAyeKihV1-ETxqFrW8hdRa3m4OhXsY0Aoup0/exec";
+    const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbz9i1mxymmh2lSwhie0kY2AVBXRrQ6if9efUrTSEQKYS20W5WsOE8-BrLIBBk8ZIEdU/exec";
     const weddingDate = new Date("2027-03-06T12:00:00").getTime();
     const RSVP_MAX_ATTENDEES = 30;
     const rsvpDeadline = new Date("2027-02-10T00:00:00+08:00").getTime();
@@ -1451,7 +1459,14 @@
 
     function renderRsvpConfirmation(payload) {
       const card = document.getElementById("rsvpConfirmationCard");
+      const cookieNotice = document.getElementById("maleSideCookieNotice");
       if (!card || !payload) return;
+
+      if (cookieNotice) {
+        const shouldShowCookieNotice =
+          ENABLE_MALE_SIDE_COOKIE_NOTICE && payload.side === "男方" && payload.attend === "出席";
+        cookieNotice.classList.toggle("hidden", !shouldShowCookieNotice);
+      }
 
       while (card.firstChild) card.removeChild(card.firstChild);
 
@@ -1525,8 +1540,10 @@
       const msg = document.getElementById("statusMsg");
       const confirmationCard = document.getElementById("rsvpConfirmationCard");
       container.classList.remove("hidden");
-      if (type !== "success" && confirmationCard) {
-        confirmationCard.classList.add("hidden");
+      if (type !== "success") {
+        if (confirmationCard) confirmationCard.classList.add("hidden");
+        const cookieNotice = document.getElementById("maleSideCookieNotice");
+        if (cookieNotice) cookieNotice.classList.add("hidden");
       }
       msg.innerText = message;
       msg.className = type === "success"
@@ -1658,6 +1675,8 @@
       submitBtn.innerText = "資料傳送中...";
       document.getElementById("statusContainer").classList.add("hidden");
       document.getElementById("rsvpConfirmationCard").classList.add("hidden");
+      const cookieNotice = document.getElementById("maleSideCookieNotice");
+      if (cookieNotice) cookieNotice.classList.add("hidden");
 
       let lastError = null;
       let shouldRetry = true;
